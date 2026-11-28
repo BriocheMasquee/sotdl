@@ -6,7 +6,7 @@
   Système de jeu pour [Encounter+](https://itunes.apple.com/us/app/encounter+/id1170693487?ls=1&mt=8)
 
   ![Version](https://img.shields.io/badge/version-1.0.1-blue)
-  ![Encounter+](https://img.shields.io/badge/Encounter%2B-%E2%89%A5%205.2.0-green)
+  ![Encounter+](https://img.shields.io/badge/Encounter%2B-%E2%89%A5%205.3.0-green)
   ![Langues](https://img.shields.io/badge/langues-FR%20%7C%20EN-lightgrey)
 
 [🇬🇧 English version](README-en.md)
@@ -26,7 +26,7 @@ Les règles tiennent en une idée : on lance un D20, on ajoute un modificateur d
 1. Téléchargez `sotdl.system` dans sa [dernière version](https://github.com/BriocheMasquee/sotdl/releases/latest).
 2. Ouvrez le fichier avec Encounter+ (Réglages, puis Import). Le système s'installe et devient le système principal.
 
-Le système demande Encounter+ 5.2.0 ou plus récent (fiches interactives).
+Le système demande Encounter+ 5.3.0 ou plus récent (fiches interactives, accès joueurs).
 
 ## Contenu du système
 

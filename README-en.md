@@ -6,7 +6,7 @@
   Game system for [Encounter+](https://itunes.apple.com/us/app/encounter+/id1170693487?ls=1&mt=8)
 
   ![Version](https://img.shields.io/badge/version-1.0.1-blue)
-  ![Encounter+](https://img.shields.io/badge/Encounter%2B-%E2%89%A5%205.2.0-green)
+  ![Encounter+](https://img.shields.io/badge/Encounter%2B-%E2%89%A5%205.3.0-green)
   ![Languages](https://img.shields.io/badge/languages-FR%20%7C%20EN-lightgrey)
 
   [🇫🇷 Version française](README.md)
@@ -26,7 +26,7 @@ The rules rest on one idea: roll a d20, add an attribute modifier, and succeed o
 1. Download `sotdl.system` from the [latest release](https://github.com/BriocheMasquee/sotdl/releases/latest).
 2. Open the file with Encounter+ (Settings, then Import). The system installs and becomes the primary system.
 
-The system requires Encounter+ 5.2.0 or later (interactive sheets).
+The system requires Encounter+ 5.3.0 or later (interactive sheets, player access).
 
 ## What the system provides
 
