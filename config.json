@@ -76,6 +76,8 @@
       }
     },
     "Creature": {
+      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
+      "visibility": "gm",
       "collection": {
         "detail": "{% if data.cr != nil %}{{'Creature.Difficulty'|l}} {{data.cr}}{% endif %}{% if data.creatureDescriptors %}{% if data.cr != nil %} • {% endif %}{{data.creatureDescriptors}}{% if data.fearText %} {{data.fearText}}{% endif %}{% endif %}{% if data.gabarit %}{% if data.cr != nil or data.creatureDescriptors %} • {% endif %}{{'Characteristics.Size'|l}} {{data.gabarit|map: 'BodySize'}}{% endif %}"
       },
@@ -109,6 +111,8 @@
       }
     },
     "NPC": {
+      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
+      "visibility": "gm",
       "collection": {
         "detail": "{% if data.cr != nil %}{{'Creature.Difficulty'|l}} {{data.cr}}{% endif %}{% if data.creatureDescriptors %}{% if data.cr != nil %} • {% endif %}{{data.creatureDescriptors}}{% if data.fearText %} {{data.fearText}}{% endif %}{% endif %}{% if data.gabarit %}{% if data.cr != nil or data.creatureDescriptors %} • {% endif %}{{'Characteristics.Size'|l}} {{data.gabarit|map: 'BodySize'}}{% endif %}"
       },
@@ -172,6 +176,8 @@
       }
     },
     "Vehicle": {
+      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
+      "visibility": "gm",
       "collection": {
         "detail": "{% if data.vehicleKind %}{{data.vehicleKind|map: 'VehicleKind'|l}}{% endif %}{% if data.vehicleKind and data.gabarit != nil %} • {% endif %}{% if data.gabarit != nil %}{{'Characteristics.Size'|l}} {{data.gabarit}}{% endif %}"
       },
