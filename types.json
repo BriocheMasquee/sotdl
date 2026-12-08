@@ -80,15 +80,6 @@
     "g15": "BodySize.Fifteen",
     "g20": "BodySize.Twenty"
   },
-  "Size": {
-    "T": "Size.Tiny",
-    "S": "Size.Small",
-    "M": "Size.Medium",
-    "L": "Size.Large",
-    "H": "Size.Huge",
-    "G": "Size.Gargantuan",
-    "C": "Size.Colossal"
-  },
   "StartingValues": {
     "fixed": "StartingValues.Fixed",
     "variant": "StartingValues.Variant",

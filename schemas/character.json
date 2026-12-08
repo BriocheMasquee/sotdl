@@ -448,7 +448,6 @@
         "immobilise": "boolean",
         "inconscient": "boolean",
         "malade": "boolean",
-        "maudit-test": "boolean",
         "neutralise": "boolean",
         "ralenti": "boolean",
         "stupefait": "boolean",
