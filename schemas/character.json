@@ -381,10 +381,10 @@
         "immobilise": "boolean",
         "inconscient": "boolean",
         "malade": "boolean",
-        "maudit-test": "boolean",
-        "neutralise": "boolean",
         "ralenti": "boolean",
+        "saisi": "boolean",
         "stupefait": "boolean",
+        "surpris": "boolean",
         "vulnerable": "boolean"
       }
     },

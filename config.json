@@ -22,10 +22,10 @@
         { "attribute": "data.conditions.immobilise", "name": "Immobilisé", "icon": "gi-spider-web" },
         { "attribute": "data.conditions.inconscient", "name": "Inconscient", "icon": "gi-coma" },
         { "attribute": "data.conditions.malade", "name": "Malade", "icon": "gi-biohazard" },
-        { "attribute": "data.conditions.maudit-test", "name": "Maudit (test)", "icon": "gi-skull-crack" },
-        { "attribute": "data.conditions.neutralise", "name": "Neutralisé", "icon": "gi-skull-crossed-bones" },
         { "attribute": "data.conditions.ralenti", "name": "Ralenti", "icon": "gi-snail" },
+        { "attribute": "data.conditions.saisi", "name": "Saisi", "icon": "gi-grab" },
         { "attribute": "data.conditions.stupefait", "name": "Stupéfait", "icon": "gi-stun-grenade" },
+        { "attribute": "data.conditions.surpris", "name": "Surpris", "icon": "gi-surprised" },
         { "attribute": "data.conditions.vulnerable", "name": "Vulnérable", "icon": "gi-broken-shield" }
       ],
       "combatant": {
