@@ -25,3 +25,21 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Encounter+ app-managed and private data
+/cache/
+/rules/
+/icons/heroes.png
+/icons/monsters.png
+/ancestries.json
+/characters.json
+/complications.json
+/creatures.json
+/items.json
+/npcs.json
+/paths.json
+/rules.json
+/spells.json
+/tables.json
+/transformations.json
+/vehicles.json
