@@ -1,10 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-{# FICHIER GÉNÉRÉ par sotdl-system/outils/construire-fiche-grimoire.py (modèle : outils/carte-mj-grimoire.modele.html).
-   Carte MJ du personnage (2026-11-21) : mix « Combat » + « Dossier », habillage de la maquette B (carte sombre). Lecture seule, sauf les jets (liens /roll/).
-   Le bouton « Ouvrir la fiche » est sous le sceau du niveau.
-   Les pastilles d'afflictions (liste AFF générée) = drapeaux data.conditions.* + liste libre data.afflictions.
-   Retour à la vue native : supprimer le bloc `view` de config.json. Aucun filtre CSS (WebKit). #}
 <style>
   html, body { background: #101010; }
   body { padding: 8px 0 0; }
@@ -112,7 +107,6 @@
   @media (max-width: 620px) { .gm .two { grid-template-columns: 1fr; } .gm .at small .lg { display: none; } .gm .at small .sh { display: inline; } .gm .mental { flex-direction: column; gap: 4px; } .gm .mental .strip { display: flex; } }
 </style>
 <main class="gm-main">
-{# personnage tout neuf (ni ascendance, ni voie, création non terminée) : carte d'accueil avec un grand bouton ; sinon carte MJ habituelle #}
 {% if data.ancestry.name or data.created or data.novicePath.name %}
 <div class="gm">
   <i class="pent"></i>
@@ -202,11 +196,8 @@
 </div>
 {% endif %}
 </main>
-  {# Dans un navigateur (pas dans l'app), la page du personnage s'ouvre directement sur la fiche ; « #carte » dans l'adresse garde la carte.
-     Détection : l'app est un WKWebView (pas de jeton « Safari/ » dans l'agent utilisateur, ou window.webkit.messageHandlers présent). #}
   {% if env.sheetURL %}<script>
     (function () {
-      // redirection vers la fiche en navigateur : seulement avec la carte habituelle (bouton « Ouvrir la fiche », id go-sheet) ; la carte d'accueil d'un personnage neuf (id go-create) reste affichée
       var a = document.getElementById('go-sheet'); if (!a || location.hash === '#carte') return;
       var wk = !!(window.webkit && window.webkit.messageHandlers), nav = /(Safari|Chrome|Firefox|Edg)\//.test(navigator.userAgent);
       if (!wk && nav) location.replace(a.href);
@@ -215,11 +206,9 @@
 {{ runtime }}
 <script>
 (() => {
-  // la carte est vivante (SDK de l'app, comme la carte de Daggerheart) : Chance liée (data-bind), jets en dés colorés (clic ; clic droit ou appui long = avantage / désavantage),
-  // fenêtres Santé mentale et Afflictions sans quitter la carte ; la carte se redessine quand le personnage change
   EP.configure({ labels: false })
   const c = EP.entity
-  try { const p = c.connect && c.connect(); if (p && p.catch) p.catch(() => {}) } catch (e) { /* déjà connecté */ }
+  try { const p = c.connect && c.connect(); if (p && p.catch) p.catch(() => {}) } catch (e) {}
   const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]))
   let tt = null
   const toast = (m) => { let el = document.querySelector('.gtoast'); if (!el) { el = document.createElement('div'); el.className = 'gtoast'; document.body.append(el) } el.textContent = m; clearTimeout(tt); tt = setTimeout(() => el.remove(), 5000) }
@@ -228,8 +217,6 @@
   EP.bind(document, c, { refresh: 'main' })
   const L = { attack: "{{'Sheet.Die.Attack'|l}}", damage: "{{'Sheet.Die.Damage'|l}}", adv: "{{'Sheet.Edge.Adv'|l}}", dis: "{{'Sheet.Edge.Dis'|l}}", none: "{{'Sheet.Edge.None'|l}}", priv: "{{'Sheet.Roll.Private'|l}}", go: "{{'Sheet.Roll.Go'|l}}", cancel: "{{'Sheet.Cancel'|l}}", save: "{{'Sheet.Save'|l}}",
     mind: "{{'Sheet.Mind'|l}}", ins: "{{'Characteristics.Insanity'|l}}", cor: "{{'Characteristics.Corruption'|l}}", dem: "{{'Character.Dementia'|l}}", mark: "{{'Character.DarkMark'|l}}", aff: "{{'Card.Afflictions'|l}}", noRules: "{{'Sheet.NoAfflictionRules'|l}}", notLinked: "{{'Sheet.AfflictionNotLinked'|l}}", STR: "{{'Attributes.STR'|l}}", AGI: "{{'Attributes.AGI'|l}}", INT: "{{'Attributes.INT'|l}}", WIL: "{{'Attributes.WIL'|l}}", PER: "{{'Characteristics.Perception'|l}}", inc: "{{'Common.Increase'|l}}", dec: "{{'Common.Decrease'|l}}", enc: "{{'Sheet.EncBane'|l}}" }
-  // afflictions = règles de type Affliction de la bibliothèque (aucune n'est écrite dans le système) ; état = drapeau data.conditions.<slug de la règle>
-  // adresse d'une règle : /<type>/<slug>[/<source>] (ex. /Affliction/effraye/osd) : le slug est le 2ᵉ segment, pas le dernier
   const slugOf = (ref) => { const p = String(ref || '').split('/').filter(Boolean); return p.length > 1 ? p[1] : (p[0] || '') }
   const humanize = (k) => String(k).replace(/-/g, ' ').replace(/^./, (ch) => ch.toUpperCase())
   let lib = [], libOk = false
@@ -242,7 +229,6 @@
       .map((o) => (o.r ? '<a class="aff" href="' + esc(o.r) + '">' + esc(o.n) + '</a>' : '<span class="aff">' + esc(o.n) + '</span>')).join('')
     if (host.innerHTML !== html) host.innerHTML = html
   }
-  // charge excessive : au-delà de la Force, tout jet de Force ou d'Agilité a 1 désavantage de plus (livre de règles, p. 99)
   const encumbered = () => { const str = Number(c.get('view.data.strength') ?? 0), tot = Number(c.get('view.data.encumbrance.total') ?? 0); return str > 0 && tot > str }
   const dlg = (title, body, buttons, onOpen) => new Promise((resolve) => {
     const ov = document.createElement('div'); ov.className = 'gov'
@@ -261,7 +247,6 @@
       f = 'd20[' + (k === 'attack' ? L.attack : r.dataset.die) + ']' + (mod ? (mod > 0 ? '+' : '') + mod : '') + (edge ? (edge > 0 ? '+' : '-') + Math.abs(edge) + 'd6kh1[' + (edge > 0 ? L.adv : L.dis) + ']' : '')
     }
     const o = { label: r.dataset.label, type: k }; if (priv) o.mode = 'private'
-    // munition : chaque jet d'attaque en retire une (case cochée) s'il en reste, comme dans la fiche
     if (k === 'attack' && r.dataset.ammo) {
       const m = String(r.dataset.ammo).match(/data\.items\.(\d+)/), left = Number(r.dataset.ammoUses || 0) - Number(r.dataset.ammoSpent || 0)
       if (m && left > 0) {
@@ -282,9 +267,8 @@
     })
     if (res.value === 'ok') roll(r, Number(res.data.edge) || 0, res.data.priv)
   }
-  // les écritures locales ne redessinent pas la carte : on recharge le contenu de <main> après chaque enregistrement
   const redraw = async () => {
-    try { const r = await fetch(location.href, { cache: 'no-store' }), m = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main'), cur = document.querySelector('main'); if (m && cur) cur.innerHTML = m.innerHTML; else await EP.refresh('main') } catch (e) { try { await EP.refresh('main') } catch (e2) { /* sans effet */ } }
+    try { const r = await fetch(location.href, { cache: 'no-store' }), m = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main'), cur = document.querySelector('main'); if (m && cur) cur.innerHTML = m.innerHTML; else await EP.refresh('main') } catch (e) { try { await EP.refresh('main') } catch (e2) {} }
     paintAll()
   }
   async function mindDialog() {
@@ -317,17 +301,13 @@
   }
   loadLib().then(paintAll)
   { const m = document.querySelector('main'); if (m) new MutationObserver(paintAll).observe(m, { childList: true, subtree: true }); c.subscribe && c.subscribe(() => { paintAll(); setTimeout(() => fateSync(), 0) }) }
-  // clic = jet ; clic droit ou appui long = menu d'avantage / désavantage
   let lp = null, longDone = false
   const stopLP = () => { clearTimeout(lp); lp = null }
   document.addEventListener('pointerdown', (ev) => { const r = ev.target.closest('.rl[data-kind]'); if (!r || r.dataset.kind === 'damage') return; longDone = false; lp = setTimeout(() => { longDone = true; rollMenu(r) }, 600) }, true)
   ;['pointerup', 'pointermove', 'pointercancel', 'pointerleave'].forEach((n) => document.addEventListener(n, stopLP, true))
   document.addEventListener('contextmenu', (ev) => { const r = ev.target.closest('.rl[data-kind]'); if (!r || r.dataset.kind === 'damage') return; ev.preventDefault(); ev.stopPropagation(); stopLP(); longDone = true; rollMenu(r) }, true)
-  // États et jet de destinée (livre de règles p. 40) : mêmes règles et même état (data.fate) que la fiche du joueur ; voir fiche-grimoire.modele.html
-  // (vul / unc = Vulnérable / Inconscient posés par la fiche ; seuls ceux-là sont retirés ; la synchronisation se fait à chaque mise à jour, la barre du suivi ne passant pas par ce code)
   const FM = { nothing: "{{'Sheet.Fate.R.Nothing'|l}}", dying: "{{'Sheet.Fate.R.Dying'|l}}", healed: "{{'Sheet.Fate.R.Healed'|l}}", out: "{{'Sheet.Fate.R.Out'|l}}", dead: "{{'Sheet.Fate.R.Dead'|l}}", unc: "{{'Sheet.Fate.R.Unconscious'|l}}", woke: "{{'Sheet.Fate.R.Woke'|l}}", sleepR: "{{'Sheet.Fate.R.Sleep'|l}}", sleep: "{{'Sheet.Fate.Sleep'|l}}", roll: "{{'Sheet.Fate.Roll'|l}}", ask: "{{'Sheet.Step.RollAsk'|l}}", validate: "{{'Sheet.Step.Validate'|l}}", cancelled: "{{'Sheet.Step.RollCancelled'|l}}" }
   const fm = (k, o) => FM[k].replace(/\{(\w+)\}/g, (_, n) => o[n])
-  // jet sans résultat (d3 : pas de dé 3D dans E+) : saisie manuelle du résultat, comme sur la fiche du joueur
   const rollTotal = async (formula, label, die) => {
     let r = null
     try { r = await EP.roll(die ? formula.replace(/(\d*d\d+)/gi, '$1[' + die + ']') : formula, { label, type: 'check' }) } catch (e) { fail(e) }
@@ -361,7 +341,7 @@
     const f = c.get('data.fate') || {}, state = f.state || 'out', rounds = Number(f.rounds || 0)
     fateBusy = true
     try {
-      if (b && b.dataset.fate === 'sleep') {   // durée d'inconscience : 1d3 h
+      if (b && b.dataset.fate === 'sleep') {
         const h = await rollTotal('1d3', FM.sleep); if (h == null) return
         await setFate({ state: 'unconscious', rounds: 3, hours: h, unc: f.unc }); toast(fm('sleepR', { h })); return
       }
@@ -385,10 +365,9 @@
     } catch (e) { fail(e) } finally { fateBusy = false }
     await redraw()
   }
-  // lien vers la règle de l'état (types État et Affliction de la bibliothèque)
   let stateRefs = null
   async function openStateRule(slug, label) {
-    if (!stateRefs) { stateRefs = {}; for (const ty of ['State', 'Affliction']) { try { for (const e of ((await EP.query({ entity: 'Rule', where: { type: ty }, limit: 300 })).entries || [])) stateRefs[slugOf(e.reference)] = e.reference } catch (err) { /* bibliothèque indisponible */ } } }
+    if (!stateRefs) { stateRefs = {}; for (const ty of ['State', 'Affliction']) { try { for (const e of ((await EP.query({ entity: 'Rule', where: { type: ty }, limit: 300 })).entries || [])) stateRefs[slugOf(e.reference)] = e.reference } catch (err) {} } }
     if (stateRefs[slug]) EP.open(stateRefs[slug]); else { stateRefs = null; toast("{{'Sheet.RuleMissing'|l}}".replace('{n}', label)) }
   }
   document.addEventListener('click', (ev) => {
