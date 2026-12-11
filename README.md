@@ -26,7 +26,7 @@ The rules rest on one idea: roll a d20, add an attribute modifier, and succeed o
 1. Download `sotdl.system` from the [latest release](https://github.com/BriocheMasquee/sotdl/releases/latest).
 2. Open the file with Encounter+ (Settings, then Import). The system installs and becomes the primary system.
 
-The system requires Encounter+ 5.3.0 or later (interactive sheets, player access).
+The system requires Encounter+ 5.3.1 or later (interactive sheets, player access, roll targets).
 
 ## What the system provides
 
@@ -48,11 +48,17 @@ The system requires Encounter+ 5.3.0 or later (interactive sheets, player access
 
 **Tabs**: Actions, Magic, Talents, Bag and Character. Talents, spells and actions unfold as accordions, with usage boxes. A roll starts with one click, with boons and banes.
 
+**Rolls**: tests (attributes, Perception, test links in texts and on creature cards) roll against 10, and the roll log shows *Success* or *Failure*. Attacks and damage only show the total: the target number of an attack (the target's Defense or attribute) is left to the GM.
+
+**Corruption**: each time Corruption goes up, the sheet rolls 1d20 against the new value. On a failure, a message offers to open the Marks of Darkness table (the automaton table for an automaton character).
+
 **Damage**: the bar counts damage taken (wounded at half Health, incapacitated at the maximum). A rest heals and restores uses.
 
 **Calculations**: values are computed from the ancestry, paths and equipment. The "Calculations" section lets you adjust them: base, bonus or forced value for each characteristic, attribute and for size.
 
 **Afflictions**: they are set on the sheet and appear in the combat tracker.
+
+**Linked rules and tables**: the sheet finds the state rules (Incapacitated, Dying, Unconscious, Instant Death) and the Marks of Darkness table by their exact name in the system language. These names are set in `lang/en.json` and `lang/fr.json` (keys `Sheet.RuleName.*`, `Sheet.Corruption.Table`, `Sheet.Corruption.TableAuto`). A message tells you when a rule or a table cannot be found.
 
 **Character form**: three tabs (Identity, Magic, Bag) to choose entities and edit their copy in detail. Everything else is done from the sheet.
 

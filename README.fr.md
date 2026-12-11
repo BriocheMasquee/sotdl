@@ -26,7 +26,7 @@ Les règles tiennent en une idée : on lance un D20, on ajoute un modificateur d
 1. Téléchargez `sotdl.system` dans sa [dernière version](https://github.com/BriocheMasquee/sotdl/releases/latest).
 2. Ouvrez le fichier avec Encounter+ (Réglages, puis Import). Le système s'installe et devient le système principal.
 
-Le système demande Encounter+ 5.3.0 ou plus récent (fiches interactives, accès joueurs).
+Le système demande Encounter+ 5.3.1 ou plus récent (fiches interactives, accès joueurs, cibles de jet).
 
 ## Contenu du système
 
@@ -48,11 +48,17 @@ Le système demande Encounter+ 5.3.0 ou plus récent (fiches interactives, accè
 
 **Onglets** : Actions, Magie, Talents, Sac et Perso. Les talents, sorts et actions se déplient en accordéon, avec cases d'utilisation. Un jet part d'un clic, avec avantages et désavantages.
 
+**Jets** : les tests (attributs, Perception, liens de test des textes et des fiches de créature) visent 10, et le journal affiche *Réussite* ou *Échec*. Les attaques et les dégâts n'affichent que le total : le seuil d'une attaque (Défense ou attribut de la cible) est laissé au MJ.
+
+**Corruption** : à chaque hausse de la Corruption, la fiche lance 1d20 contre la nouvelle valeur. En cas d'échec, un message propose d'ouvrir la table des Marques des ténèbres (celle des automates pour un personnage automate).
+
 **Dégâts** : la barre compte les dégâts subis (blessé à la moitié de la Santé, neutralisé au maximum). Un repos soigne et rend les utilisations.
 
 **Calculs** : les valeurs sont calculées à partir de l'ascendance, des voies et de l'équipement. La section « Calculs » permet de les corriger : base, bonus ou valeur forcée pour chaque caractéristique, attribut et pour le gabarit.
 
 **Afflictions** : elles se posent sur la fiche et apparaissent dans le suivi de combat.
+
+**Règles et tables liées** : la fiche retrouve les règles d'état (Hors de combat, Agoniser, Inconscient, Mort instantanée, Neutralisé) et la table des Marques des ténèbres par leur nom exact dans la langue du système. Ces noms se règlent dans `lang/fr.json` et `lang/en.json` (clés `Sheet.RuleName.*`, `Sheet.Corruption.Table`, `Sheet.Corruption.TableAuto`). Si une règle ou une table est introuvable, un message l'indique.
 
 **Formulaire du personnage** : trois onglets (Identité, Magie, Sac) pour choisir les entités et modifier leur copie en détail. Tout le reste se fait depuis la fiche.
 
