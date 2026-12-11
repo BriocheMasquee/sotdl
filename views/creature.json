@@ -74,7 +74,7 @@
         {
           "type": "text",
           "style": "body-info",
-          "value": "**{{'Characteristics.Perception'|l}}** {% if data.perception != nil %}{{data.perception}} ([{{data.perceptionModifier|signed}}](/roll/d20{{data.perceptionModifier|signed}}/Perception/check)){% else %}—{% endif %}{% if data.senses %} ; {{data.senses|map: 'SpecialSenses'|lowercase}}{% endif %}",
+          "value": "**{{'Characteristics.Perception'|l}}** {% if data.perception != nil %}{{data.perception}} ([{{data.perceptionModifier|signed}}](/roll/d20{{data.perceptionModifier|signed}}>=10/Perception/check)){% else %}—{% endif %}{% if data.senses %} ; {{data.senses|map: 'SpecialSenses'|lowercase}}{% endif %}",
           "alignment": "leading"
         },
         {
@@ -88,25 +88,25 @@
             {
               "type": "text",
               "style": "body-info",
-              "value": "**{{'Attributes.STR'|l}}** {% if data.STR != nil %}{{data.STR}} ([{{data.strengthModifier|signed}}](/roll/d20{{data.strengthModifier|signed}}/Force/check)){% else %}—{% endif %}",
+              "value": "**{{'Attributes.STR'|l}}** {% if data.STR != nil %}{{data.STR}} ([{{data.strengthModifier|signed}}](/roll/d20{{data.strengthModifier|signed}}>=10/Force/check)){% else %}—{% endif %}",
               "alignment": "leading"
             },
             {
               "type": "text",
               "style": "body-info",
-              "value": "**{{'Attributes.AGI'|l}}** {% if data.AGI != nil %}{{data.AGI}} ([{{data.agilityModifier|signed}}](/roll/d20{{data.agilityModifier|signed}}/Agilité/check)){% else %}—{% endif %}",
+              "value": "**{{'Attributes.AGI'|l}}** {% if data.AGI != nil %}{{data.AGI}} ([{{data.agilityModifier|signed}}](/roll/d20{{data.agilityModifier|signed}}>=10/Agilité/check)){% else %}—{% endif %}",
               "alignment": "leading"
             },
             {
               "type": "text",
               "style": "body-info",
-              "value": "**{{'Attributes.INT'|l}}** {% if data.INT != nil %}{{data.INT}} ([{{data.intellectModifier|signed}}](/roll/d20{{data.intellectModifier|signed}}/Intellect/check)){% else %}—{% endif %}",
+              "value": "**{{'Attributes.INT'|l}}** {% if data.INT != nil %}{{data.INT}} ([{{data.intellectModifier|signed}}](/roll/d20{{data.intellectModifier|signed}}>=10/Intellect/check)){% else %}—{% endif %}",
               "alignment": "leading"
             },
             {
               "type": "text",
               "style": "body-info",
-              "value": "**{{'Attributes.WIL'|l}}** {% if data.WIL != nil %}{{data.WIL}} ([{{data.willModifier|signed}}](/roll/d20{{data.willModifier|signed}}/Volonté/check)){% else %}—{% endif %}",
+              "value": "**{{'Attributes.WIL'|l}}** {% if data.WIL != nil %}{{data.WIL}} ([{{data.willModifier|signed}}](/roll/d20{{data.willModifier|signed}}>=10/Volonté/check)){% else %}—{% endif %}",
               "alignment": "leading"
             }
           ]

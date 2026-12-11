@@ -916,5 +916,19 @@
   "Sheet.PickMore": "{n} of {total}: refine your search.",
   "Sheet.RestAsk": "{r}: heal {n} damage, recover talent uses{s}?",
   "Sheet.RestHeals": "heals {n}",
-  "Sheet.RestSpells": " and spells (meditation)"
+  "Sheet.RestSpells": " and spells (meditation)",
+  "Roll.Success": "Success",
+  "Roll.Failure": "Failure",
+  "Sheet.Corruption.Roll": "Corruption Roll",
+  "Sheet.Corruption.Mark": "Corruption roll failed: the character gains a mark of darkness. Roll it on the Marks of Darkness table (if the character already has it, they gain 2d6 Insanity instead).",
+  "Sheet.Corruption.Safe": "Corruption roll succeeded: no mark of darkness.",
+  "Sheet.Corruption.OpenTable": "Open the table",
+  "Sheet.Corruption.Table": "Marks of Darkness",
+  "Sheet.Corruption.TableAuto": "Automaton Marks of Darkness",
+  "Sheet.TableMissing": "Table “{n}” not found in the library.",
+  "Sheet.RuleName.Out": "Incapacitated",
+  "Sheet.RuleName.Dying": "Dying",
+  "Sheet.RuleName.Unconscious": "Unconscious",
+  "Sheet.RuleName.Dead": "Instant Death",
+  "Sheet.RuleName.Down": "Incapacitated"
 }
