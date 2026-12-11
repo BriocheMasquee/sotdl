@@ -1,14 +1,5 @@
 <!doctype html>
 <html lang="fr">
-<!--
-  Fiche de personnage interactive SotDL, style « Grimoire » (2026-11-20), d'après sotdl-rapports/maquette-fiche-pj-visuel.html.
-  FICHIER GÉNÉRÉ par sotdl-system/outils/construire-fiche-grimoire.py à partir de outils/fiche-grimoire.modele.html :
-  modifier le modèle, pas ce fichier.
-  Adresse : /sheets/default/?id=<id-du-personnage> ; dans l'app (modale) et dans un navigateur (serveur web activé).
-  Lit les valeurs calculées (views/transforms/character.json) ; n'écrit que des clés déclarées dans schemas/character.json.
-  Compatibilité : le webview d'E+ est WebKit : aucun filtre SVG sur des éléments HTML (traits irréguliers = SVG pré-calculés).
-  Doc : https://docs.encounter.plus/system-development/sheets/ (aperçu, interface non stable).
--->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +9,6 @@
       --f-title:'Aquifer','Athelas',ui-serif,serif; --f-body:'Athelas',ui-serif,Georgia,serif; --f-ui:'Montserrat',system-ui,sans-serif; }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
-    /* page noire : l'app peint la zone sous sa barre avec la couleur de <html> ; le papier est sur la fiche seulement */
     html { background:#101010; }
     html, body { margin:0; min-height:100%; }
     body { background:#101010; color:var(--ink); font:14px/1.45 var(--f-ui); padding-top:8px; }
@@ -34,7 +24,6 @@
     .error { color:var(--blood); font-weight:700; }
     .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
     .right { margin-left:auto; }
-    /* ---- boutons ---- */
     .roll { display:inline-block; min-width:46px; padding:4px 12px; text-align:center; background:linear-gradient(180deg,var(--blood2),var(--blood)); color:var(--bone); font:700 15px/20px var(--f-ui); border-radius:6px 6px 14px 14px; box-shadow:0 2px 0 #000a, inset 0 1px 0 #ff9a9a55; letter-spacing:.03em; }
     .roll.dmg { background:linear-gradient(180deg,#2c231d,#0f0a08); }
     .roll.sm { min-width:42px; font-size:13px; padding:2px 10px; }
@@ -51,7 +40,6 @@
     .seal2 { background:linear-gradient(180deg,var(--blood2),var(--blood)); color:var(--bone); font:700 11px var(--f-ui); letter-spacing:.08em; text-transform:uppercase; padding:4px 14px; border-radius:50px; box-shadow:0 2px 0 #000a, inset 0 1px 0 #ff9a9a55; }
     .del { width:22px; height:22px; border-radius:50%; background:var(--blood); color:var(--bone); font:700 12px/22px var(--f-ui); text-align:center; flex:none; }
     .pm { position:relative; width:32px; height:32px; border-radius:50%; background:#0b0807; border:1.5px solid #8b7b6b; color:var(--bone); font-size:0; line-height:0; flex:none; --pw:12px; --pt:2.4px; }
-    /* signes − et + dessinés (le glyphe du texte se centre mal) : la barre horizontale est en ::before, la verticale (boutons +) en ::after */
     .pm::before, #hp-plus::after, .pm[data-d="1"]::after, .pm[data-e="1"]::after, .pm[data-md="1"]::after { content:''; position:absolute; left:50%; top:50%; background:currentColor; border-radius:1px; transform:translate(-50%,-50%); }
     .pm::before { width:var(--pw); height:var(--pt); } #hp-plus::after, .pm[data-d="1"]::after, .pm[data-e="1"]::after, .pm[data-md="1"]::after { width:var(--pt); height:var(--pw); }
     .pm.d { background:#fff8; border-color:#17120f66; color:var(--ink); width:28px; height:28px; --pw:11px; --pt:2.2px; }
@@ -64,7 +52,6 @@
     .chip.on { background:var(--ink); color:var(--bone); box-shadow:0 0 0 2px #fff8, 0 0 0 3.5px var(--blood); }
     .chip.tool { margin-left:auto; border-color:#8c8274; color:#5b5045; font-weight:600; text-transform:none; letter-spacing:0; }
     .chip .x { margin-left:6px; color:var(--blood2); }
-    /* ---- bandeau d'en-tête ---- */
     .hero { position:relative; z-index:2; background:linear-gradient(180deg,#1f1813,#110c0a); color:var(--bone); padding:14px 30px 34px; overflow:hidden; }
     .hero::before { content:''; position:absolute; inset:0; background-image:var(--paper,none); background-size:256px; opacity:.09; mix-blend-mode:screen; }
     .hero::after { content:''; position:absolute; left:-80px; bottom:-120px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,#8e0e1477,transparent 65%); }
@@ -97,7 +84,6 @@
     .vtrack .tick { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#efe8d8aa; z-index:1; } .vtrack .tick em { position:absolute; top:3px; left:6px; font:700 8px var(--f-ui); letter-spacing:.14em; text-transform:uppercase; font-style:normal; color:#efe8d8aa; }
     .vtrack b.r { left:auto; padding-left:0; padding-right:22px; text-align:right; color:#ffd9d4; }
     .vtrack b { position:absolute; inset:0; z-index:2; padding-left:20px; text-align:left; font:700 13px/38px var(--f-ui); letter-spacing:.18em; text-transform:uppercase; color:var(--bone); text-shadow:0 1px 3px #000; }
-    /* ---- bande des attributs (bord déchiré) ---- */
     .band { position:relative; z-index:3; margin-top:-16px; padding:28px 30px 10px; background-color:#d9dde3; background-image:var(--paper,none); background-size:256px; clip-path:polygon(0 14px, 2.1% 12px, 5.0% 8px, 7.1% 12px, 10.1% 3px, 11.6% 12px, 13.8% 12px, 16.6% 0px, 18.7% 3px, 20.0% 8px, 23.0% 4px, 24.3% 9px, 27.4% 4px, 30.1% 4px, 31.6% 0px, 34.5% 0px, 35.8% 3px, 38.8% 12px, 40.0% 9px, 41.9% 12px, 44.8% 12px, 46.4% 6px, 48.6% 4px, 50.0% 4px, 51.8% 12px, 55.0% 8px, 56.3% 6px, 58.1% 3px, 60.4% 0px, 61.7% 8px, 63.1% 0px, 66.0% 9px, 67.4% 0px, 70.3% 0px, 71.9% 0px, 74.0% 4px, 76.0% 0px, 78.3% 3px, 81.1% 6px, 83.0% 6px, 84.8% 9px, 87.6% 0px, 89.0% 4px, 90.4% 0px, 92.6% 9px, 94.1% 12px, 95.7% 12px, 97.3% 4px, 100.0% 9px, 100% 14px, 100% 100%, 0 100%); }
     .sigs { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
     .sig { display:flex; flex-direction:column; align-items:center; gap:7px; } .sig .nm { font:700 11px var(--f-ui); letter-spacing:.16em; text-transform:uppercase; color:#3d342b; }
@@ -127,7 +113,6 @@
     .aff:hover { filter:brightness(1.4); }
     .hint { text-align:center; font:italic 11px var(--f-body); color:#6a5f52; margin-top:8px; }
     .status .add { font-size:11px; padding:1px 12px; } button.ml { cursor:pointer; } button.ml:hover { color:var(--blood); }
-    /* ---- corps, encadrés ---- */
     .body { position:relative; z-index:2; flex:1; padding:6px 30px 14px; }
     .tchip { margin-top:7px; display:inline-flex; align-items:center; gap:5px; border:1.5px solid #efe8d8aa; border-radius:11px; padding:3px 10px; font:700 9.5px/1.2 var(--f-ui); letter-spacing:.12em; text-transform:uppercase; background:#0007; color:var(--bone); cursor:pointer; }
     .tchip.fast { border-color:#f0c36b; color:#f6d58f; } .tchip.slow { border-color:#86a9d6; color:#aac4ea; } .tchip.none { opacity:.6; border-style:dashed; }
@@ -145,7 +130,6 @@
     .nm { flex:1; min-width:0; font:19px/22px var(--f-title); color:var(--ink); letter-spacing:.02em; text-align:left; } .nm small { display:block; font:11px var(--f-ui); color:#6a5f52; letter-spacing:0; margin-top:1px; }
     .lk { border-bottom:1.5px dotted #7a6f60; cursor:pointer; }
     a.lk[data-k] { border-bottom-width:1px; }
-    /* liens d'entité dans les textes : pastille CLAIRE comme default.css (section 7) et page-harmonisation.css ; teinte par type d'adresse (data-k posé par wireRolls) */
     a.lk[data-k] { --c1:#3f6a8f; --lt:#1f3c58; display:inline-block; padding:0.04em 0.5em 0.06em 0.38em; vertical-align:0.1em; border:1px solid color-mix(in srgb, var(--c1) 60%, #fff); border-radius:999px;
       background:linear-gradient(180deg, color-mix(in srgb, var(--c1) 8%, #fff), color-mix(in srgb, var(--c1) 20%, #fff)); color:var(--lt); font:600 0.7em/1.2 var(--f-ui); text-decoration:none; white-space:nowrap; cursor:pointer; }
     a.lk[data-k]::before { content:''; display:inline-block; width:0.5em; height:0.5em; margin-right:0.3em; border-radius:50%; vertical-align:0.04em; background:radial-gradient(circle at 35% 30%, #fffc, var(--c1) 62%, var(--lt)); }
@@ -163,7 +147,6 @@
     .cnt { display:inline-flex; align-items:center; gap:8px; font:11px var(--f-ui); color:#6a5f52; } .cnt b { font:20px var(--f-title); color:var(--ink); }
     .gauge { display:inline-block; width:70px; height:7px; border-radius:4px; background:#17120f22; overflow:hidden; box-shadow:inset 0 1px 2px #0005; } .gauge i { display:block; height:100%; background:linear-gradient(180deg,var(--blood2),var(--blood)); } .gauge.wide { flex:1; height:10px; width:auto; }
     .adesc { white-space:normal !important; }
-    /* boutons de jet DANS un texte : petits, sans casser les lignes ; un texte long (« jet d'attaque d'Intellect ») reste un lien discret coloré */
     button.roll.inl { display:inline; min-width:0; padding:0 7px; margin:0 1px; font:700 11.5px/1.5 var(--f-ui); letter-spacing:.02em; border-radius:4px 4px 9px 9px; vertical-align:baseline; box-shadow:0 1px 0 #000a; white-space:nowrap; }
     button.roll.inl.txt { padding:0; margin:0; font:inherit; font-weight:700; letter-spacing:0; color:var(--blood); background:none; box-shadow:none; border-radius:0; border-bottom:1.5px dotted var(--blood); white-space:normal; text-align:inherit; }
     button.roll.inl.txt.dmg { color:var(--ink); border-bottom-color:var(--ink); }
@@ -222,7 +205,6 @@
     .cr .fm { font:13px var(--f-body); color:#3b322a; padding-left:6px; }
     .cr input, .cr select { width:100%; height:24px; border:1px solid #17120f55; border-radius:3px; background:#fffc; text-align:center; font:13px var(--f-ui); } .cr input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
     .cr.hh { font:700 9px var(--f-ui); letter-spacing:.12em; text-transform:uppercase; color:#5b5045; border-bottom:1px solid var(--ink); margin-top:8px; } .cr.hh span { text-align:center; } .cr.hh span:first-child { text-align:left; }
-    /* ---- barre d'onglets ---- */
     .nav { position:sticky; bottom:0; z-index:5; display:flex; background:linear-gradient(180deg,#1d1612,#0c0807); border-top:4px solid var(--blood); }
     .nav button { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 0 11px; color:#8b7f72; position:relative; }
     .nav em { font:700 10px var(--f-ui); letter-spacing:.16em; text-transform:uppercase; font-style:normal; }
@@ -231,13 +213,11 @@
     .nav button[aria-selected=true]::before { content:''; position:absolute; top:-4px; left:50%; width:44px; height:4px; transform:translateX(-50%); background:#ff3b30; box-shadow:0 0 10px #ff3b30; }
     .nav button:hover { color:var(--bone); }
     .status-msg { position:sticky; bottom:62px; z-index:4; padding:0 30px; font:11px var(--f-ui); color:#5b5045; }
-    /* ---- menu de jet (clic droit ou appui long) : avantage / désavantage ---- */
     .rmenu { position:fixed; z-index:20; min-width:220px; background:#17120f; color:var(--bone); border:1px solid #54443a; border-top:3px solid var(--blood2); box-shadow:0 10px 30px #000d; padding:4px 0 6px; }
     .rmenu .t { font:700 10px var(--f-ui); letter-spacing:.18em; text-transform:uppercase; color:#d49a8a; padding:8px 16px 6px; border-bottom:1px solid #ffffff1f; margin-bottom:4px; }
     .rmenu button { display:block; width:100%; text-align:left; padding:8px 16px; font:15px var(--f-body); color:var(--bone); }
     .rmenu button:hover { background:linear-gradient(90deg,var(--blood),#3a1215); }
     .rmenu hr { border:0; border-top:1px solid #ffffff1f; margin:4px 0; }
-    /* ---- fenêtres et tiroir ---- */
     .veil { position:fixed; inset:0; background:#000a; z-index:8; }
     .dlg { position:fixed; left:50%; top:18%; transform:translateX(-50%); width:min(92%,440px); z-index:9; background:linear-gradient(180deg,#f4eedf,#e8e0cb); padding:34px 22px 16px; box-shadow:0 10px 40px #000c; }
     .dlg::before { content:''; position:absolute; inset:-3px; border:4px solid transparent; border-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2760%27%20height%3D%2760%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cpath%20d%3D%27M0.0%202.5%20L6.0%203.1%20L12.0%202.7%20L18.0%203.2%20L24.0%203.3%20L30.0%202.1%20L36.0%202.0%20L42.0%203.7%20L48.0%202.5%20L54.0%202.5%20L60.0%204.0%20L56.9%206.0%20L57.7%2012.0%20L57.0%2018.0%20L57.3%2024.0%20L56.3%2030.0%20L57.3%2036.0%20L57.7%2042.0%20L57.0%2048.0%20L57.5%2054.0%20L57.3%2060.0%20L54.0%2056.1%20L48.0%2057.5%20L42.0%2057.2%20L36.0%2056.6%20L30.0%2056.1%20L24.0%2057.7%20L18.0%2056.9%20L12.0%2057.4%20L6.0%2057.8%20L0.0%2057.4%20L3.8%2054.0%20L2.8%2048.0%20L3.6%2042.0%20L2.9%2036.0%20L3.9%2030.0%20L3.8%2024.0%20L2.2%2018.0%20L2.3%2012.0%20L2.4%206.0Z%27%20fill%3D%27none%27%20stroke%3D%27%238e0e14%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 6 stretch; pointer-events:none; }
@@ -260,7 +240,6 @@
     .box.tight { padding-bottom:6px; margin-top:30px; }
     .got { font:12px/1.5 var(--f-ui); color:#4d443a; margin:1px 0; } .got small { font:inherit; color:#8a7f70; letter-spacing:0; text-transform:none; } .auto { margin:6px 0 10px; } .auto b { font-weight:700; }
     .chc { display:flex; gap:10px; align-items:flex-start; padding:4px 0; border-bottom:1px dotted #17120f44; } .chc input { accent-color:var(--blood); width:18px; height:18px; margin-top:2px; } .chc .ctext { flex:1; font:15px var(--f-body); } .chc small { display:block; color:#5b5045; font:11px var(--f-ui); white-space:pre-wrap; }
-    /* ---- étroit (téléphone, iPad vertical) ---- */
     @media (max-width: 719px) {
       .cols2, .rkgrid { display:block; }
       .hero { padding:14px 16px 34px; } .top { gap:10px; } .portrait { width:48px; height:48px; } .portrait span { font-size:22px; }
@@ -354,7 +333,6 @@
 <p id="loading" style="padding:16px;color:#d8d2c6" data-t="Sheet.Loading"></p>
 
 <script src="/_app/js/ep.js"></script>
-<!-- navigateur : fenêtre de bibliothèque et bandeau de résultat des jets -->
 <script src="/_app/js/ep-ui.js"></script>
 <script>
 (async () => {
@@ -376,10 +354,8 @@
   }
   const ic = (name, size = 26) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`
 
-  // icône d'une arme ou d'une armure : épée (corps à corps), arc (distance), bouclier (armure, bouclier)
   const iconOf = (x) => (x.itemType === 'Armor' || x.weaponType === 'Shield' ? 'shield' : x.weaponType === 'Ranged' ? 'bow' : 'sword')
   const hero = EP.entity
-  // « Voir la règle », liens d'entités : dans le navigateur (client web), on ouvre un NOUVEL ONGLET pour ne pas quitter la feuille ; dans l'application, ouverture normale d'Encounter+
   const epOpen = (ref) => { if (hero.client === 'browser' && typeof ref === 'string' && ref.startsWith('/')) { const w = window.open(ref, '_blank', 'noopener'); if (w) return } EP.open(ref) }
   if (!hero) { $('loading').textContent = t('Sheet.NoCharacter'); return }
   try { await hero.connect() }
@@ -399,15 +375,13 @@
   hero.addEventListener('error', (ev) => fail({ errors: ev.detail.errors }))
   hero.addEventListener('deleted', () => { status.textContent = t('Sheet.Deleted') })
 
-  // ---- état de l'interface ----
   const ui = { tab: 'act', edit: false, trad: 'all', drawer: false }
-  let last = null // dernier instantané
+  let last = null
   const online = () => !last || last.status === 'connected'
   const off = () => (online() ? '' : ' disabled')
 
   const sysURL = (hero.env && hero.env.systemURL) || '/systems/sotdl/'
   document.documentElement.style.setProperty('--paper', `url('${sysURL}images/sotdl_paper.png')`)
-  // portrait : toucher l'image l'affiche en grand
   document.querySelector('.portrait').addEventListener('click', () => {
     const src = $('portrait').getAttribute('src'); if (!src) return
     const ov = $('overlay')
@@ -418,8 +392,6 @@
   })
   document.title = hero.view.name || t('Sheet.PageTitle')
 
-  // ---- fenêtres ----
-  // dialog(titre, corps HTML, boutons) : résout { value, data } ; value = null si fermé en touchant le fond
   function dialog(title, body, buttons, onOpen, oneRow) {
     return new Promise((resolve) => {
       const ov = $('overlay')
@@ -439,13 +411,11 @@
       const f = ov.querySelector('input:not([type=checkbox]):not([type=radio]),textarea'); if (f) f.focus()
     })
   }
-  // confirmation aux couleurs de la fiche (remplace la boîte du système)
   async function ask(msg, o = {}) {
     const r = await dialog(o.title || t('Sheet.Confirm'), `<p>${esc(msg)}</p>`, [{ label: t('Sheet.Cancel'), value: null }, { label: o.action || t('Sheet.Ok'), value: 'ok', primary: true }])
     return r.value === 'ok'
   }
 
-  // ---- sélecteur de la bibliothèque aux couleurs de la fiche (remplace celui de l'app) ----
   async function pickEntries(entity, title, opts = {}) {
     const picked = new Map()
     let entries = []
@@ -469,7 +439,6 @@
     return r.value === 'ok' ? [...picked.values()] : []
   }
 
-  // ---- onglets du bas ----
   const TABS = [['act', t('Sheet.Tab.Act'), 'sword'], ['magic', t('Sheet.Tab.Magic'), 'flame'], ['talents', t('Sheet.Tab.Talents'), 'star'], ['bag', t('Sheet.Tab.Bag'), 'pouch'], ['perso', t('Sheet.Tab.Perso'), 'person']]
   $('tabs').innerHTML = TABS.map(([k, l, i]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === 'act'}">${ic(i)}<em>${l}</em></button>`).join('')
   function showTab(tab) {
@@ -483,7 +452,6 @@
   const rerender = () => { keys = {}; if (last) render(last) }
   const editLabel = () => (ui.edit ? t('Sheet.EditDone') : t('Sheet.Edit'))
 
-  // ---- champs liés ----
   EP.field($('name'), { store: hero, path: 'name' })
   EP.field($('history'), { store: hero, path: 'data.history' })
   EP.field($('story'), { store: hero, path: 'data.story' })
@@ -499,13 +467,10 @@
   $('h-hist').textContent = t('Character.HistoryAppearance'); $('history').setAttribute('aria-label', $('h-hist').textContent)
   $('h-transf').textContent = t('Entity.Transformation'); $('h-comp').textContent = t('Entity.Complication'); $('h-lp').textContent = t('Common.Language&Profession')
 
-  // ---- jets : d20 + modificateur ; avantage / désavantage au clic droit ou à l'appui long (menu) ----
-  // dés nommés (config.json `dice.labels`) : le d20 est « Test » ou « Attaque », les d6 « Avantage » / « Désavantage » ; `kh1` : on garde le d6 le plus haut
   const edgeTermOf = (n) => (n ? (n > 0 ? '+' : '-') + Math.abs(n) + 'd6kh1[' + (n > 0 ? t('Sheet.Edge.Adv') : t('Sheet.Edge.Dis')) + ']' : '')
-  // encombré (charge > Force ; au-delà du double la charge est impossible) : tous les jets de Force et d'Agilité se font avec 1 désavantage de plus (livre de règles, p. 99)
   const encumbered = () => { const str = Number(hero.get('view.data.strength') ?? 0), tot = Number(hero.get('view.data.encumbrance.total') ?? 0); return str > 0 && tot > str }
-  const tagDice = (f, key) => String(f).replace(/(\d*d\d+(?:k[hl]\d+|x\d+)?)/gi, '$1[' + t(key) + ']')   // dés nommés (config.json dice.labels) : « Destinée », « Générique »
-  const dmgFormula = (f) => String(f).replace(/(\d*d\d+(?:k[hl]\d+|x\d+)?)(?![\d\[])/gi, '$1[' + t('Sheet.Die.Damage') + ']')   // un dé déjà nommé (« 1d6[Destinée] ») garde son nom
+  const tagDice = (f, key) => String(f).replace(/(\d*d\d+(?:k[hl]\d+|x\d+)?)/gi, '$1[' + t(key) + ']')
+  const dmgFormula = (f) => String(f).replace(/(\d*d\d+(?:k[hl]\d+|x\d+)?)(?![\d\[])/gi, '$1[' + t('Sheet.Die.Damage') + ']')
   async function doRoll(spec, edge = 0, mode) {
     if (spec.raw) { try { return await EP.roll(spec.raw, { label: spec.label, type: spec.type }) } catch (e) { fail(e); return null } }
     if ((spec.attr === 'STR' || spec.attr === 'AGI') && encumbered()) { edge -= 1; note(t('Sheet.EncBane')) }
@@ -515,12 +480,10 @@
     if (mode) opts.mode = mode
     let r = null
     try { r = await EP.roll(formula, opts) } catch (e) { fail(e); return null }
-    // munition : chaque jet d'attaque en retire une (case cochée), si le jet a eu lieu
     if (r !== null && spec.ammo) hero.increment(spec.ammo, 1).catch(fail)
     return r
   }
   const attrName = (a) => (a[0] === 'PER' ? t('Characteristics.Perception') : t('Attributes.' + a[0]))
-  // spec d'un bouton de jet : data-rs = « a:STR » (attribut), « w:1 » (arme), « x:2 » (action)
   function specOf(id) {
     const [k, v] = id.split(':')
     if (k === 'a') { const a = ATTR.find((x) => x[0] === v); return { attr: v, label: a[3], die: attrName(a), mod: Number(hero.get('view.data.' + a[2]) || 0), kind: 'check' } }
@@ -528,7 +491,6 @@
     const w = weapons[Number(v)]; const m = /^data\.items\.(\d+)$/.exec(w.ammoPath || '')
     return { attr: w.weaponType === 'Ranged' ? 'AGI' : 'STR', label: w.name, mod: Number(w.attackBonus ?? 0), kind: 'attack', ammo: m && Number(w.ammoUses ?? 0) - Number(w.ammoSpent ?? 0) > 0 ? `data.items[${m[1]}].usesSpent` : null }
   }
-  // clic droit / appui long sur une pastille de jet : fenêtre où l'on règle le nombre de dés d'avantage ou de désavantage
   async function openMenu(x, y, id) {
     if ($('overlay').querySelector('.dlg')) return
     const spec = specOf(id)
@@ -555,7 +517,6 @@
     doRoll(specOf(b.dataset.rs))
   })
   document.addEventListener('contextmenu', (ev) => { const b = ev.target.closest('button.roll[data-rs]'); if (!b) return; ev.preventDefault(); openMenu(ev.clientX, ev.clientY, b.dataset.rs) })
-  // appui long (0,5 s) à la souris comme au doigt : ouvre la fenêtre d'avantages ; le clic qui suit est ignoré
   let lpTimer = null
   document.addEventListener('pointerdown', (ev) => {
     const b = ev.target.closest('button.roll[data-rs]'); if (!b || (ev.pointerType === 'mouse' && ev.button !== 0)) return
@@ -564,7 +525,6 @@
   })
   for (const n of ['pointerup', 'pointermove', 'pointercancel', 'pointerleave']) document.addEventListener(n, (ev) => { if (lpTimer && !(n === 'pointermove' && Math.abs(ev.movementX) + Math.abs(ev.movementY) < 4)) { clearTimeout(lpTimer); lpTimer = null } }, true)
 
-  // ---- règles et fiches de la bibliothèque ----
   async function openRule(name) {
     try {
       const r = await EP.query({ entity: 'Rule', search: name, limit: 10 })
@@ -575,8 +535,6 @@
   }
   const openRef = (ref, name) => { if (!ref) openRule(name); else if (String(ref).startsWith('/')) epOpen(ref); else toast(t('Sheet.RefInvalid')) }
 
-  // ---- cases : utilisations dépensées (cases jusqu'à 10, compteur au-delà) ----
-  // accordéon « bandeau » (actions, sorts, talents) : bandeau sombre (niveau, nom, cases d'utilisation, rond + / −) ; le texte se déplie dans un panneau clair
   function bandRow({ k, name, meta, level, uses, body, del }) {
     return `<div class="bdr"><details class="bd" data-k="${esc(k)}"${openSet.has(k) ? ' open' : ''}><summary>${level != null ? `<span class="lvb">${esc(level)}</span>` : ''}<span class="tn">${esc(name)}${meta ? `<small>${esc(meta)}</small>` : ''}</span>${uses ? `<span class="bu">${uses}</span>` : ''}</summary><div class="bdb">${body}</div></details>${del || ''}</div>`
   }
@@ -606,11 +564,9 @@
     }
   })
 
-  // ===== EN-TÊTE =====
   const ATTR = [['STR', 'strength', 'strengthModifier', t('Attributes.STR')], ['AGI', 'agility', 'agilityModifier', t('Attributes.AGI')], ['INT', 'intellect', 'intellectModifier', t('Attributes.INT')],
     ['WIL', 'will', 'willModifier', t('Attributes.WIL')], ['PER', 'perceptionFinal', 'perceptionModifier', t('Characteristics.Perception')]]
   $('attrs').innerHTML = ATTR.map(([k, , , name]) => `<div class="sig"><span class="nm">${esc(k === 'PER' ? t('Characteristics.Perception') : t('Attributes.' + k))}</span><span class="ring"><b data-v="${k}">—</b></span><button type="button" class="roll" data-rs="a:${k}" data-roll="${k}" title="${esc(t('Sheet.ToHitTip'))}">—</button></div>`).join('')
-  // niveaux déjà affichés dans la fenêtre ouverte : ils y restent même une fois leurs choix faits (sinon impossible de revenir sur le choix)
   let drawerSeen = new Set()
   $('level-btn').addEventListener('click', () => { drawerSeen.clear(); ui.drawer = true; renderDrawer() })
 
@@ -627,19 +583,17 @@
     const v = r.value === 'hit' ? (m != null ? Math.min(m, hpCur() + n) : hpCur() + n) : Math.max(0, hpCur() - n)
     hero.set('data.hp.current', v).catch(fail)
   })
-  // texte d'une affliction : champ descr de la règle de la bibliothèque (mis en cache), Markdown allégé
   const afflCache = new Map()
   const mdLite = (md) => esc(md).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/^#+\s*/gm, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
   async function afflInfo(a) {
     if (afflCache.has(a.name)) return afflCache.get(a.name)
     let info = { text: '', reference: a.reference || '' }
     try {
-      // EP.query ne renvoie pas `descr` : le texte rendu vient de la transformation des règles (views/transforms/rule.json : view.data.text)
       const r = await EP.query({ entity: 'Rule', search: a.name, limit: 30, keys: ['view.data.text', 'view.data.raw'] })
       const list = r.entries || []
       const e = list.find((x) => a.reference && slugOf(x.reference) === slugOf(a.reference)) || list.find((x) => String(x.name).toLowerCase() === a.name.toLowerCase()) || null
       if (e) { const vd = (e.view && e.view.data) || {}; info = { text: String(vd.text || '') || (vd.raw ? mdFull(String(vd.raw)) : ''), reference: e.reference || info.reference } }
-    } catch (err) { /* hors bibliothèque : pas de texte */ }
+    } catch (err) {}
     afflCache.set(a.name, info)
     return info
   }
@@ -678,10 +632,7 @@
       if (r.value === 'del') removeAff(a).catch(fail)
     }
   })
-  // afflictions = règles de type Affliction de la bibliothèque (le système n'en contient aucune, et le joueur n'en crée pas : c'est au MJ de créer la règle).
-  // État d'une affliction : drapeau data.conditions.<slug de la règle>, relié au suivi de combat par les liens que génère outils/generer-liens-afflictions.py
   let afflLib = [], afflLoaded = false
-  // adresse d'une règle : /<type>/<slug>[/<source>] (ex. /Affliction/effraye/osd) : le slug est le 2ᵉ segment, pas le dernier
   const slugOf = (ref) => { const p = String(ref || '').split('/').filter(Boolean); return p.length > 1 ? p[1] : (p[0] || '') }
   const humanize = (k) => String(k).replace(/-/g, ' ').replace(/^./, (ch) => ch.toUpperCase())
   async function loadAfflictions() {
@@ -706,7 +657,6 @@
     }
   }
 
-  // ===== ACTIONS =====
   const handsText = { One: t('Character.HandsOne'), Two: t('Character.HandsTwo'), Off: t('Character.HandsOff') }
   let weapons = []
   function renderWeapons(d) {
@@ -734,12 +684,10 @@
     const w = weapons[Number(b.dataset.i)]; if (w) EP.roll(dmgFormula(w.weaponDamage), { label: w.name, type: 'damage' }).catch(fail)
   })
 
-  // actions : liens vers des règles de type Action de la bibliothèque (data.actions). Le bloc affiche la DESCRIPTION de la règle (rendue par l'app) ; les liens de jet écrits dans le Markdown
-  // de la règle deviennent des boutons : [Test](/roll/d20+AGI/Se%20cacher/check) — STR, AGI, INT, WIL, PER sont remplacés par le modificateur du personnage (avantage au clic droit ou appui long)
   const linkSpecs = []
   const TERM = /[+-](?:\d+|STR|AGI|INT|WIL|PER)/gi
   function rollSpec(f, label, type) {
-    const m = String(f).replace(/\[[^\]]*\]/g, '').match(/^d20((?:[+-](?:\d+|STR|AGI|INT|WIL|PER))*)$/i)   // les dés nommés des liens (d20[Test]+AGI) ne gênent pas la lecture
+    const m = String(f).replace(/\[[^\]]*\]/g, '').match(/^d20((?:[+-](?:\d+|STR|AGI|INT|WIL|PER))*)$/i)
     if (!m) return { raw: dmgFormula(String(f)), label, type: type || 'damage' }
     return { terms: (m[1].match(TERM) || []).map((x) => ({ sign: x[0] === '-' ? -1 : 1, v: x.slice(1).toUpperCase() })), label, kind: type === 'attack' ? 'attack' : 'check' }
   }
@@ -749,18 +697,14 @@
     const a = attr && ATTR.find((y) => y[0] === attr)
     return { attr, label: sp.label, die: a ? attrName(a) : t('Sheet.Die.Test'), mod, kind: sp.kind }
   }
-  // rendu Markdown minimal (repli si l'app ne fournit pas le texte déjà rendu)
   const DICE = /(^|[\s(])(\d*d\d+(?:[+-]\d+)?)(?![\w\]\d])/gi
   const mdFull = (md, label) => esc(md).split(/\n{2,}/).map((p) => '<p>' + p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\(&lt;([^)]*?)&gt;\)|\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t1, u1, t2, u2) => `<a href="${u1 || u2}">${t1 || t2}</a>`)
     .replace(/(<a [^>]*>.*?<\/a>)|([^<]+)/g, (m, link, txt) => link || txt.replace(DICE, (_, pre, f) => `${pre}<a href="/roll/${encodeURIComponent(f)}/${encodeURIComponent(label || '')}/damage">${f}</a>`)).replace(/\n/g, '<br>') + '</p>').join('')
-  // sorts et talents : le texte est affiché tel quel (retours à la ligne conservés) ; seuls les liens de jet [texte](/roll/…) et les formules de dés (3d6, 1d6+1) deviennent des boutons
   const rollText = (txt, label) => {
-    // texte d'une entité copié dans la fiche : Markdown allégé (liens, gras, italique, tableaux) ; jets [texte](/roll/…) et dés nus = boutons
-    // liens vers une entité : /rule/slug etc. (pastille colorée par type, cliquable) ; lien court `(rule)` : adresse déduite du nom
     const keep = []
     let s = esc(txt).replace(/\[([^\]]+)\]\((?:&lt;([\s\S]*?)&gt;|([^)\s]*))\)/g, (_, t1, u1, u2) => {
       let u = String(u1 || u2 || '').trim()
-      if (/^(rule|spell|item|creature|npc|vehicle|ancestry|path|transformation|complication|table)$/.test(u)) u = '/' + u + '/' + t1.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')   // lien court [nom](type) : adresse déduite du nom (E+ ignore casse et accents)
+      if (/^(rule|spell|item|creature|npc|vehicle|ancestry|path|transformation|complication|table)$/.test(u)) u = '/' + u + '/' + t1.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
       return '\u0001' + (keep.push(/^\//.test(u) ? `<a href="${u.replace(/"/g, '&quot;')}">${t1}</a>` : t1) - 1) + '\u0001'
     }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')
     const lines = s.split('\n'), out = []
@@ -779,15 +723,13 @@
   async function ruleDescrHtml(a) {
     if (actHtml.has(a.reference)) return actHtml.get(a.reference)
     let html = ''
-    // 1) texte rendu par l'app, fourni par la transformation des règles (views/transforms/rule.json : data.text = descr|md), lu par EP.query
     try {
       const r = await EP.query({ entity: 'Rule', search: a.name, limit: 30, keys: ['view.data.text', 'view.data.raw'] })
       const e = (r.entries || []).find((x) => slugOf(x.reference) === slugOf(a.reference)) || (r.entries || []).find((x) => x.name === a.name)
       const vd = (e && e.view && e.view.data) || {}
       html = String(vd.text || '') || (vd.raw ? mdFull(String(vd.raw)) : '')
-    } catch (e) { /* repli ci-dessous */ }
-    // 2) repli : la page rendue de la règle
-    if (!html) { try { const r = await fetch(a.reference); if (r.ok) { const el = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('.description'); if (el) html = el.innerHTML } } catch (e) { /* aucun texte */ } }
+    } catch (e) {}
+    if (!html) { try { const r = await fetch(a.reference); if (r.ok) { const el = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('.description'); if (el) html = el.innerHTML } } catch (e) {} }
     if (html) actHtml.set(a.reference, html)
     return html
   }
@@ -807,7 +749,6 @@
     box.innerHTML = html || `<span class="empty">${esc(t('Sheet.NoDescr'))}</span>`
     wireRolls(box); box.dataset.ok = '1'
   }
-  // accordéon (style « pastille » : rond + / − comme les rangs de sorts) : replié par défaut ; le texte de l'action et ses boutons de jet apparaissent à l'ouverture
   function renderActions() {
     const list = hero.get('data.actions') || []
     if (!diff('actions', [last.status, ui.edit, list.map((a) => a.reference + a.name)])) return
@@ -836,7 +777,6 @@
       for (const e of picked) await hero.insert('data.actions', { name: e.name, reference: e.reference })
     } catch (e) { fail(e) }
   })
-  // lien « Repos » : la règle est cherchée par son slug (identique dans toutes les langues), pas par son nom
   async function openRuleSlug(slug) {
     try {
       const r = await EP.query({ entity: 'Rule', search: slug, limit: 20 })
@@ -846,8 +786,6 @@
   }
   $('rest-link').addEventListener('click', () => openRuleSlug('repos'))
 
-  // repos (livre de base) : ~8 h, une fois par 24 h, soigne la vitesse de guérison ; 24 h : le double.
-  // Les utilisations des talents se récupèrent après un repos ; celles des sorts après repos + au moins 1 min de méditation.
   async function rest(mult) {
     const heal = Number(hero.get('view.data.healingValue') ?? 0) * mult
     const withSpells = $('rest-spells').classList.contains('on')
@@ -867,7 +805,6 @@
       })
     } catch (e) { fail(e) }
   }
-  // tour : choix du joueur (data.turn = none | fast | slow), repris par la carte du MJ et le suivi de combat ; un clic passe au choix suivant (non choisi → rapide → lent → non choisi), comme sur la carte
   $('turn').addEventListener('click', () => {
     const cur = String(hero.get('data.turn') || 'none')
     hero.set('data.turn', cur === 'none' ? 'fast' : cur === 'fast' ? 'slow' : 'none').catch(fail)
@@ -879,12 +816,10 @@
     $('rest-spells').classList.toggle('on', on); $('rest-spells').setAttribute('aria-checked', String(on))
   })
 
-  // ===== MAGIE =====
   const TRADITIONS = ["Air", "Alchemy", "Alteration", "Arcana", "Battle", "Blighter", "Blood", "Celestial", "Chaos", "Conjuration", "Curse", "Death", "Demonology", "Destruction", "Diabolist", "Divination", "Earth", "Enchantment", "Exorcist", "Fey", "Fire", "Forbidden", "Illusion", "Invocation", "Life", "Madness", "Magician", "Metal", "Nature", "Necromancer", "Necromancy", "Order", "Priest", "Primal", "Protection", "Rune", "Shadow", "Shaman", "Song", "Soul", "Spellbinder", "Spiritualism", "Storm", "Technomancer", "Technomancy", "Telekinesis", "Telepathy", "Teleportation", "Templar", "Tenebrist", "Theurgy", "Time", "Transformation", "Warden", "Water", "Witch"]
   const spellKeys = ['descr', 'spellType', 'spellRank', 'spellRequirement', 'spellTarget', 'spellArea', 'spellDuration', 'spellTradition', 'spellEffects']
   const openSet = new Set()
   document.addEventListener('toggle', (ev) => { const k = ev.target.dataset && ev.target.dataset.k; if (k) ev.target.open ? openSet.add(k) : openSet.delete(k) }, true)
-  // lancers par jour : rang et Puissance (livre de base) ; même table que views/transforms/character.json
   const SPELL_TABLE = { 1: [[5, 3], [2, 2], [1, 1]], 2: [[8, 3], [4, 2], [2, 1]], 3: [[9, 3], [5, 2], [3, 1]], 4: [[10, 3], [6, 2], [4, 1]], 5: [[8, 2], [5, 1]] }
   function spellMax(x, power) {
     if (x.usesMaximumOverride != null && x.usesMaximumOverride !== '') return Number(x.usesMaximumOverride)
@@ -936,9 +871,7 @@
       if (k) hero.set('data.traditions', (hero.get('data.traditions') || []).concat(k)).catch(fail)
     }
   })
-  // sorts limités aux traditions autorisées par le niveau (`levelTraditionOnly`) : filtre + clé de tradition lue dans la bibliothèque
   const onlyOpts = (only) => (only && only.length ? { filter: (e) => { const x = (e.data && e.data.spellTradition) || e['data.spellTradition'] || e.spellTradition; return !!x && only.includes(x.tradition) }, keys: ['data.spellTradition'] } : {})
-  // choix d'une tradition parmi celles que le personnage ne connaît pas encore ; rend la clé ou null
   async function pickTradition(title, only) {
     const cur = hero.get('data.traditions') || []
     const opts = TRADITIONS.filter((k) => !cur.includes(k) && (!only || !only.length || only.includes(k))).map((k) => ({ k, l: EP.label('SpellTradition', k) })).sort((a, b) => a.l.localeCompare(b.l, 'fr'))
@@ -957,8 +890,6 @@
     hero.remove(`data.spells[${i}]`).catch(fail)
   })
 
-  // ===== TALENTS : un encadré par origine (nom de la voie dans le bandeau), talents triés par niveau =====
-  // entrées par origine : (racine, niveau, clé des talents, clé des choix) ; lecture dans `view.data`, écriture dans le modèle
   const lvlSources = (root, tpl, levels) => levels.map((n) => ({ root, level: n, t: tpl.t(n), c: tpl.c(n) }))
   const pathTpl = { t: (n) => `level${n}Talent`, c: (n) => `level${n}Choice` }
   const ORIGINS = [
@@ -970,7 +901,6 @@
     { root: 'secondPath', label: t('Character.SecondPath'), entries: lvlSources('secondPath', pathTpl, [7, 10]) },
   ]
   let talentRows = []
-  // pour chaque origine existante : { o, root, levels: Map(niveau → { talents, choices }) }
   let usesMods = []
   const normName = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
   const usesExtra = (x) => { const k = normName(x.name); return usesMods.reduce((acc, [n, b]) => acc + (n === k ? b : 0), 0) }
@@ -996,7 +926,6 @@
       }
       groups.push(g)
     }
-    // talents qui modifient les utilisations d'un autre talent (usesTarget = nom du talent visé, usesBonus = utilisations en plus)
     usesMods = []
     for (const g of groups) for (const v of g.levels.values()) for (const a of v.talents) if (a.x.usesTarget && Number(a.x.usesBonus)) usesMods.push([normName(a.x.usesTarget), Number(a.x.usesBonus)])
     return groups
@@ -1020,7 +949,6 @@
       blocks.push({ w, html: box(g.o.label, `<div class="sb">${esc(g.root.name)}</div>` + (rows.length ? rows.map(({ n, a }) => talentRow(n, a)).join('') : `<p class="empty">${esc(t('Sheet.NoTalentsLevel'))}</p>`), 'tl') })
     }
     blocks.push({ w: 90 + other.reduce((acc, x) => acc + 70 + String(x.text || '').length / 2, 0), html: box(t('Character.OtherTalents'), other.length ? other.map((x, i) => bandRow({ k: 'ot/' + i + x.name, name: x.name, body: `<div class="tx">${rollText(x.text || '', x.name)}</div>`, del: ui.edit ? `<button type="button" class="del" data-deltalent="${i}" title="${esc(t('Sheet.Remove'))}"${off()}>✕</button>` : '' })).join('') : `<p class="empty">${esc(t('Sheet.NoOtherTalents'))}</p>`, 'tl') })
-    // répartition en deux colonnes : chaque encadré va dans la colonne la moins haute
     const colA = [], colB = []; let hA = 0, hB = 0
     for (const bl of blocks) { if (hA <= hB) { colA.push(bl.html); hA += bl.w } else { colB.push(bl.html); hB += bl.w } }
     const html = `<div class="cols2"><div>${colA.join('')}</div><div>${colB.join('')}</div></div>`
@@ -1040,12 +968,10 @@
     if (r.value === 'ok' && String(r.data.n).trim()) hero.insert('data.otherTalents', { name: String(r.data.n).trim(), text: String(r.data.x || '') }).catch(fail)
   })
 
-  // ===== SAC =====
   const coins = [['shards', 'Character.Shards', 'c1'], ['sc', 'Character.CoinSC', 'c2'], ['ca', 'Character.CoinCA', 'c3'], ['co', 'Character.CoinCO', 'c4']]
   $('coins').innerHTML = coins.map(([k, , c]) => `<div class="coin ${c}"><span class="disc"><input id="coin-${k}" type="number" min="0" aria-labelledby="lbl-${k}"></span><span class="cn" id="lbl-${k}"></span></div>`).join('')
   coins.forEach(([k, lk]) => { $('lbl-' + k).textContent = t(lk); EP.field($('coin-' + k), { store: hero, path: 'data.currency.' + k }) })
   const itemKeys = ['descr', 'quantity', 'itemType', 'gearType', 'marvelType', 'price', 'availability', 'armorType', 'armorRequirement', 'armorDefenseFixed', 'weaponType', 'weaponRequirement', 'weaponDamage', 'weaponHands', 'weaponDefensive', 'defensiveValue', 'weaponReach', 'reachValue', 'weaponProperty', 'ammunitionRequirement', 'ammunitionType', 'uses', 'armorDefenseAgility', 'relic']
-  // seuls les armes, armures et boucliers s'équipent ; les munitions non
   const equippable = (it) => it.itemType === 'Armor' || (it.itemType === 'Weapon' && it.weaponType !== 'Ammunition')
   const subText = (it) => [it.itemType && EP.label('ItemType', it.itemType), it.weaponDamage, it.armorDefenseFixed != null ? t('Sheet.DefShort') + ' ' + it.armorDefenseFixed : '', it.defensiveValue ? t('Sheet.DefShort') + ' +' + it.defensiveValue : ''].filter(Boolean).join(' · ')
   function renderItems(d) {
@@ -1077,7 +1003,6 @@
   $('add-item').addEventListener('click', async () => {
     try { const picked = await pickEntries('Item', t('Sheet.AddItem')); for (const e of picked) await hero.embed('data.items', e, itemKeys) } catch (e) { fail(e) }
   })
-  // fenêtre de la COPIE de l'objet (dans le personnage) : ce qu'on y change ne touche pas l'original de la bibliothèque
   async function editItem(i) {
     const it = (hero.get('data.items') || [])[i]; if (!it) return
     const F = [['name', 'Common.Name', 'text'], ['quantity', 'Character.Quantity', 'int']]
@@ -1142,7 +1067,6 @@
   }
   $('items-eq').addEventListener('change', qtyChange); $('items-bag').addEventListener('change', qtyChange)
 
-  // ===== PERSO =====
   const calcRows = [[t('Characteristics.Health'), 'healthAdjust', 'healthValue', 'health'], [t('Characteristics.Defense'), 'defenseAdjust', 'defenseValue', 'defense'], [t('Characteristics.Perception'), 'perceptionAdjust', 'perceptionValue', 'perception'], [t('Characteristics.Speed'), 'speedAdjust', 'speedValue', 'speed'], [t('Characteristics.HealingRateShort'), 'healingAdjust', 'healingValue', 'healing'], [t('Characteristics.Power'), 'powerAdjust', 'powerValue', 'power']]
   const attrRows = [[t('Attributes.STR'), 'STR', 'strength', 'str'], [t('Attributes.AGI'), 'AGI', 'agility', 'agi'], [t('Attributes.INT'), 'INT', 'intellect', 'int'], [t('Attributes.WIL'), 'WIL', 'will', 'wil']]
   const BODY = ['g1_12', 'g1_8', 'g1_4', 'g1_2', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g8', 'g10', 'g12', 'g15', 'g20']
@@ -1156,11 +1080,10 @@
   $('calc').querySelectorAll('input[data-p]').forEach((el) => EP.field(el, { store: hero, path: el.dataset.p }))
   $('calc').querySelectorAll('select[data-sp]').forEach((el) => el.addEventListener('change', async () => { try { if (el.value) await hero.set(el.dataset.sp, el.value); else await hero.remove(el.dataset.sp) } catch (e) { fail(e) } }))
   let kvInputs = []
-  // fenêtre « langue » : liste des règles de type Langue de la bibliothèque + cases Parlé / Lu / Écrit ; rend { name, reference, spoken, read, written } ou null
   async function languageDialog() {
     let rules = []
-    try { const r = await EP.query({ entity: 'Rule', where: { type: 'Language' }, sort: 'name', limit: 200 }); rules = (r.entries || []).filter((x) => !x.type || x.type === 'Language') } catch (e) { /* repli ci-dessous */ }
-    if (!rules.length) { try { const r = await EP.query({ entity: 'Rule', sort: 'name', limit: 200 }); rules = (r.entries || []).filter((x) => x.type === 'Language') } catch (e) { /* bibliothèque indisponible */ } }
+    try { const r = await EP.query({ entity: 'Rule', where: { type: 'Language' }, sort: 'name', limit: 200 }); rules = (r.entries || []).filter((x) => !x.type || x.type === 'Language') } catch (e) {}
+    if (!rules.length) { try { const r = await EP.query({ entity: 'Rule', sort: 'name', limit: 200 }); rules = (r.entries || []).filter((x) => x.type === 'Language') } catch (e) {} }
     const known = new Set((((last.view.data || {}).ancestry || {}).startLanguages || []).concat(hero.get('data.languages') || []).map((x) => slName(x)))
     rules = rules.filter((x) => !known.has(x.name))
     if (!rules.length) { await dialog(t('Sheet.Lang.New'), `<p>${esc(t('Sheet.Lang.NoRules'))}</p>`, [{ label: t('Sheet.Ok'), value: null, primary: true }]); return null }
@@ -1173,9 +1096,6 @@
     const o = rules[Number(r.data.rule)]
     return { name: o.name, reference: o.reference, spoken: !!r.data.sp, read: !!r.data.rd, written: !!r.data.wr }
   }
-  // langues (parlée, lue, écrite) et professions
-  // langues d'office : le formulaire de l'ascendance ne garde que la RÉFÉRENCE de la règle choisie ; le nom est retrouvé dans la bibliothèque (adresse → nom),
-  // à défaut déduit de l'adresse (« /language/langue-commune » → « Langue commune »)
   const langRef = new Map(); let langRefAsked = false
   const prettySlug = (r) => { const s = String(r || '').split('/').filter(Boolean).pop() || ''; return s ? s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '' }
   const slName = (x) => (x && (x.name || langRef.get(x.reference))) || prettySlug(x && x.reference)
@@ -1219,7 +1139,6 @@
       }
     } catch (e) { fail(e) }
   })
-  // complication : nom, description, traits ; supprimable en mode Modifier
   function renderComplication(d) {
     const c = d.complication, traits = (c && c.trait) || []
     if (!diff('compl', [ui.edit, last.status, c && c.name, c && c.descr, traits.map((x) => [x.name, x.text])])) return
@@ -1227,10 +1146,8 @@
       ? `<div class="wl">${ui.edit ? `<button type="button" class="del" data-compl="del" title="${esc(t('Sheet.Remove'))}"${off()}>✕</button>` : ''}<div class="tn">${esc(c.name)}</div></div>${c.descr ? `<div class="tx">${rollText(c.descr, c.name)}</div>` : ''}` +
         traits.map((x, i) => bandRow({ k: 'cp/' + i + (x.name || ''), name: x.name || '', body: `<div class="tx">${rollText(x.text || '', x.name)}</div>` })).join('')
       : `<div class="addrow"><button type="button" class="add" data-compl="add"${off()}>+ ${esc(t('Sheet.Compl.Add'))}</button></div>`
-    wireRolls($('complication'))   // liens en pastilles, jets en boutons (comme les sorts et les talents)
+    wireRolls($('complication'))
   }
-  // transformation : possible à tout moment (entre deux aventures ou en cours de partie, avec l'accord du MJ : revenant, vampire, incarnation, esclave des charniers…).
-  // Les choix de niveau qu'elle apporte jusqu'au niveau du groupe apparaissent dans la fenêtre de montée de niveau.
   function renderTransformation(d) {
     const tr = d.transformation
     if (!diff('transf', [ui.edit, last.status, tr && tr.name])) return
@@ -1247,7 +1164,6 @@
     const tr = hero.get('data.transformation'); if (!tr) return
     if (!(await ask(tf('Sheet.Transf.RemoveAsk', { name: tr.name || '' }), { action: t('Sheet.Remove'), title: t('Sheet.Remove') }))) return
     try {
-      // annule d'abord les choix de niveau faits grâce à la transformation (attributs +1, langue, profession, sort…), puis la retire
       for (const e of (hero.get('data.levelSteps') || []).map((x) => x.key).filter((k) => String(k).startsWith('transformation/'))) await undoStep({ key: e })
       await hero.remove('data.transformation'); await clearTransfStart()
     } catch (e) { fail(e) }
@@ -1262,7 +1178,6 @@
     if (!(await ask(t('Sheet.RemoveNamed').replace('{name}', c.name || ''), { action: t('Sheet.Remove'), title: t('Sheet.Remove') }))) return
     try { await hero.remove('data.complication') } catch (e) { fail(e) }
   })
-  // détail des calculs : ce que le système a additionné pour chaque valeur (view.data.recap)
   function renderRecap(d) {
     const r = d.recap || {}
     const adj = (p) => hero.get('data.' + p)
@@ -1274,7 +1189,7 @@
       ['power', 'Characteristics.Power', 'powerValue', 'powerAdjust', 'power']]
     const rows2 = rows.map(([k, lk, vk, ap, kind]) => {
       const x = r[k] || {}, ov = adj(ap + '.override'), total = d[vk]
-      const terms = [] // [valeur, origine]
+      const terms = []
       if (ov != null) terms.push([ov, t('Recap.Override')])
       else {
         if (x.base != null) {
@@ -1316,17 +1231,12 @@
     document.querySelectorAll('select[data-sp]').forEach((el) => { const v = hero.get(el.dataset.sp); if (document.activeElement !== el) el.value = v == null ? '' : String(v) })
   }
 
-  // ===== TIROIR : MONTÉE DE NIVEAU =====
-  // ===== ÉTAPES : création du personnage (niveau 0) et montée de niveau =====
-  // Chaque étape (attributs, langue, profession, tradition, sort…) vient des interrupteurs du niveau dans l'entité (ascendance, transformation, voie).
-  // Une étape faite est notée dans data.levelSteps (une entrée { key }) ; « Passer » la note sans rien ajouter.
   const ATTR4 = ATTR.slice(0, 4)
   const tf = (k, v = {}) => Object.entries(v).reduce((a, [x, y]) => a.replace('{' + x + '}', y), t(k))
   const stepDone = (key) => (hero.get('data.levelSteps') || []).some((x) => x.key === key)
   const mark = async (key, info = '', undo = null) => { if (!stepDone(key)) await hero.insert('data.levelSteps', { key, info, undo: undo ? JSON.stringify(undo) : '' }) }
   const stepEntry = (key) => (hero.get('data.levelSteps') || []).findIndex((x) => x.key === key)
   const resultInfo = (st) => st.info || ((hero.get('data.levelSteps') || [])[stepEntry(st.key)] || {}).info || st.label
-  // annule une étape faite : défait ce qu'elle a ajouté, puis la réactive dans la liste « à faire »
   async function undoStep(st) {
     if (st.undoFn) { await st.undoFn(); return }
     const i = stepEntry(st.key), ent = (hero.get('data.levelSteps') || [])[i]; if (!ent) return
@@ -1358,7 +1268,6 @@
     return (r['level' + n] && r['level' + n].data) || {}
   }
   const ANC_KEYS = ['STR', 'AGI', 'INT', 'WIL', 'attributeChoice', 'startMode', 'STRRoll', 'AGIRoll', 'INTRoll', 'WILRoll', 'perception', 'defense', 'health', 'size', 'speed', 'insanity', 'corruption', 'languagesProfessions', 'startLanguages', 'startProfessions', 'talent', 'powerfulAncestry', 'ancestryLevel1', 'ancestryLevel2', 'ancestryLevel4', 'ancestryLevel5', 'ancestryLevel8', 'creationAttrChoice', 'creationLang', 'creationProf', 'creationLangProfOne']
-  // Folie / Corruption « variable » d'une transformation : jet à l'ajout (fenêtre de jet, d3 : saisie manuelle), enregistré dans data.<stat>.transfStart et ajouté à la valeur de départ
   async function rollTransfStart(picked) {
     for (const [k, lk] of [['insanity', 'Characteristics.Insanity'], ['corruption', 'Characteristics.Corruption']]) {
       const o = hero.get('data.transformation.' + k) || (picked && picked.data && picked.data[k]) || {}
@@ -1370,8 +1279,6 @@
   const TRANSF_KEYS = ['attrs', 'perception', 'defense', 'health', 'corruptionFactor', 'speed', 'healingZero', 'insanity', 'corruption', 'insanityRemoved', 'talent', 'powerfulAncestry', 'replaceLevel4', 'transfLevel1', 'transfLevel2', 'transfLevel4', 'transfLevel5', 'transfLevel8']
   const PATH_LEVELS = { novicePath: [1, 2, 5, 8], expertPath: [3, 6, 9], masterPath: [7, 10], secondPath: [7, 10] }
   const pathKeys = (root) => ['pathType'].concat(PATH_LEVELS[root].flatMap((n) => ['level' + n, 'level' + n + 'Talent', 'level' + n + 'Choice']))
-  // sorts appris d'office (liste « levelSpellsAuto » du niveau) : ajoutés une seule fois à l'ouverture de la fenêtre, étape notée
-  // « Tour de magie » : chaque tradition découverte offre un sort de rang 0 de cette tradition (interrupteur `levelCantrip` d'un niveau atteint)
   const hasCantrip = (d) => { const lvl = Number(d.level ?? 0); return ORIGINS.some((o) => o.entries.some((e) => e.level > 0 && e.level <= lvl && flagsOf(d, o.root, e.level).levelCantrip)) }
   const cantripOk = (trad) => (e) => { const rk = (e.data && e.data.spellRank) ?? e['data.spellRank']; const x = (e.data && e.data.spellTradition) || e['data.spellTradition']; const tr = x && x.tradition; return (rk == null || Number(rk) === 0) && (!tr || tr === trad) }
   let autoBusy = false
@@ -1399,7 +1306,6 @@
     } catch (e) { fail(e) } finally { autoBusy = false }
   }
   let drawerSteps = new Map()
-  // étapes d'un niveau (f = interrupteurs du niveau) ; field = champ de la fiche qui reçoit les +1 d'attributs
   function makeSteps(f, base, field) {
     const S = [], add = (id, type, label, extra = {}) => { const key = base + '/' + id; const st = Object.assign({ key, type, label, field, done: stepDone(key) }, extra); S.push(st); drawerSteps.set(key, st) }
     const na = Number(f.levelAttrChoice || 0)
@@ -1407,8 +1313,8 @@
     const L = !!f.levelLang, P = !!f.levelProf
     if (L && P && f.levelLangProfOne) add('langprof', 'langprof', t('Sheet.Step.LangProf'))
     else { if (L) add('lang', 'lang', t('Sheet.Step.Lang')); if (P) add('prof', 'prof', t('Sheet.Step.Prof')) }
-    if (f.levelLangRights) add('langrights', 'langrights', t('Sheet.Step.LangRights'))   // « vous lisez / écrivez … les langues que vous parlez » : cases à cocher sur les langues connues
-    const only = (f.levelTraditionOnly || []).filter(Boolean)   // traditions autorisées à ce niveau (vide = toutes)
+    if (f.levelLangRights) add('langrights', 'langrights', t('Sheet.Step.LangRights'))
+    const only = (f.levelTraditionOnly || []).filter(Boolean)
     if (f.levelTradition && f.levelSpell && f.levelMagicOne) add('tradspell', 'tradspell', t('Sheet.Step.TradSpell'), { only })
     else {
       if (f.levelTradition) add('tradition', 'tradition', t('Sheet.Step.Tradition'), { only })
@@ -1416,8 +1322,6 @@
     }
     const nm = Number(f.levelMagicChoices || 0)
     for (let i = 1; i <= nm; i++) add('mchoice' + i, 'mchoice', tf('Sheet.Step.MChoice', { i, n: nm }))
-    // livre de règles (p. 111) : découvrir une tradition, c'est gagner un sort de rang 0 de cette tradition → une étape « sort de rang 0 » après CHAQUE tradition découverte ;
-    // le « Tour de magie » du Magicien (interrupteur levelCantrip) en ajoute un deuxième, supplémentaire
     const extraCantrip = hasCantrip(last.view.data || {})
     for (const e of (hero.get('data.levelSteps') || [])) {
       if (!e.key.startsWith(base + '/') || /-cantrip2?$/.test(e.key)) continue
@@ -1429,7 +1333,6 @@
     }
     return S
   }
-  // magie OU talent : tradition, sort et « tradition OU sort » sont des ALTERNATIVES au talent (un seul choix pour tout le niveau)
   const ALT_IDS = ['tradition', 'spell', 'tradspell', 'spellInstead']
   const isAlt = (st, base) => ALT_IDS.includes(String(st.key).slice(base.length + 1))
   const choiceInfo = (f, v, base) => {
@@ -1437,24 +1340,17 @@
     const instead = !!f.levelSpellInstead && v.choices.length > 0, insteadDone = instead && ALT_IDS.some((id) => stepDone(base + '/' + id))
     return { pick, chosen, instead, insteadDone, pending: v.choices.length > 0 && chosen < pick && !insteadDone }
   }
-  // gabarit « libre » d'une ascendance (texte du livre, ex. « 1/2 ou 1 ») : le joueur choisit parmi les valeurs lues dans ce texte (clés BodySize)
   const bodySizeOptions = (v) => {
     const sv = String(v ?? '').trim(); if (!sv || BODY.includes(sv)) return []
     const out = []
     for (const p of sv.split(/\s+(?:ou|or)\s+|[;,]/)) { const q = p.trim(), m = q.match(/^(\d+)\s*\/\s*(\d+)$/), k = m ? 'g' + m[1] + '_' + m[2] : /^\d+$/.test(q) ? 'g' + q : null; if (k && BODY.includes(k) && !out.includes(k)) out.push(k) }
     return out
   }
-  // ---- États et jet de destinée (livre de règles, p. 40) : quand le personnage est neutralisé, le joueur lance 1d6 à la fin de chaque round.
-  // data.fate { state, rounds, hours, vul, unc } : état (out = hors de combat, dying, unconscious, dead), rounds sans effet, durée du sommeil (1d3 h),
-  // vul / unc = Vulnérable / Inconscient posés PAR LA FICHE (seuls ceux-là sont retirés par elle : une affliction venue d'ailleurs reste au MJ).
-  // Afflictions : À terre à l'entrée (jamais retiré) ; Vulnérable en hors de combat ; Inconscient en agonie et après 3 rounds hors de combat.
-  // La barre du suivi de combat ne passe pas par ce code : la synchronisation se fait à chaque mise à jour de la fiche (fateSync).
   const FATE_LBL = { out: 'Sheet.Fate.Out', dying: 'Sheet.Fate.Dying', unconscious: 'Sheet.Fate.Unconscious', dead: 'Sheet.Fate.Dead' }
-  // lien vers la règle de l'état (types État et Affliction de la bibliothèque) : ouverture par l'adresse trouvée par EP.query
   const STATE_SLUG = { out: 'hors-de-combat', dying: 'agoniser', unconscious: 'inconscient', dead: 'mort-instantanee' }
   let stateRefs = null
   async function openStateRule(slug, label) {
-    if (!stateRefs) { stateRefs = {}; for (const ty of ['State', 'Affliction']) { try { for (const e of ((await EP.query({ entity: 'Rule', where: { type: ty }, limit: 300 })).entries || [])) stateRefs[slugOf(e.reference)] = e.reference } catch (err) { /* bibliothèque indisponible */ } } }
+    if (!stateRefs) { stateRefs = {}; for (const ty of ['State', 'Affliction']) { try { for (const e of ((await EP.query({ entity: 'Rule', where: { type: ty }, limit: 300 })).entries || [])) stateRefs[slugOf(e.reference)] = e.reference } catch (err) {} } }
     if (stateRefs[slug]) epOpen(stateRefs[slug]); else { stateRefs = null; note(tf('Sheet.RuleMissing', { n: label })) }
   }
   document.addEventListener('click', (ev) => {
@@ -1469,14 +1365,14 @@
     if (!connected || ui.fateBusy) return
     const down = d.healthState === 'down', f = hero.get('data.fate') || {}
     let job = null
-    if (down && !f.state) job = async () => {   // entrée en neutralisation : À terre (définitif) et Vulnérable
+    if (down && !f.state) job = async () => {
       if (hero.get('data.fate.state')) return
       const vul = !flag('vulnerable'); await setFlag('a-terre', true); await setFlag('vulnerable', true); await setFate({ state: 'out', rounds: 0, vul })
     }
-    else if (!down && f.state) job = async () => {   // plus neutralisé (soin, résurrection) : on retire ce que la fiche avait posé
+    else if (!down && f.state) job = async () => {
       if (f.vul) await setFlag('vulnerable', false); if (f.unc) await setFlag('inconscient', false); await hero.remove('data.fate')
     }
-    else if (down && f.state === 'unconscious' && !flag('inconscient')) job = async () => {   // réveil : l'affliction Inconscient a été retirée
+    else if (down && f.state === 'unconscious' && !flag('inconscient')) job = async () => {
       await healOne(); await hero.remove('data.fate'); toast(t('Sheet.Fate.R.Woke'))
     }
     if (!job) return
@@ -1499,44 +1395,40 @@
     const f = hero.get('data.fate') || {}, state = f.state || 'out', rounds = Number(f.rounds || 0)
     ui.fateBusy = true
     try {
-      if (b.dataset.fate === 'sleep') {   // durée d'inconscience : 1d3 h
+      if (b.dataset.fate === 'sleep') {
         const h = await rollTotal('1d3', t('Sheet.Fate.Sleep')); if (h == null) return
         await setFate({ state: 'unconscious', rounds: 3, hours: h, unc: f.unc }); toast(tf('Sheet.Fate.R.Sleep', { h })); return
       }
       const v = await rollTotal('1d6', t('Sheet.Fate.Roll'), 'Sheet.Die.Fate'); if (v == null) return
       if (state === 'out') {
-        if (v === 1) {   // agonise : Vulnérable retiré, Inconscient posé
+        if (v === 1) {
           if (f.vul) await setFlag('vulnerable', false)
           const unc = !flag('inconscient'); await setFlag('inconscient', true); await setFate({ state: 'dying', rounds: 0, unc }); toast(tf('Sheet.Fate.R.Dying', { v }))
         } else if (v === 6) { await healOne(); if (f.vul) await setFlag('vulnerable', false); await hero.remove('data.fate'); toast(tf('Sheet.Fate.R.Healed', { v })) }
-        else if (rounds + 1 >= 3) {   // trois rounds sans effet : Inconscient ; la durée (1d3 h) se lance ensuite par un bouton du bandeau (décompte manuel : le MJ retire l'affliction)
+        else if (rounds + 1 >= 3) {
           if (f.vul) await setFlag('vulnerable', false)
           const unc = !flag('inconscient'); await setFlag('inconscient', true); await setFate({ state: 'unconscious', rounds: 3, unc }); toast(tf('Sheet.Fate.R.Unconscious', { v }))
         } else { await setFate({ state: 'out', rounds: rounds + 1, vul: f.vul }); toast(tf('Sheet.Fate.R.Nothing', { v })) }
       } else if (state === 'dying') {
         if (v === 1) { await setFate({ state: 'dead', rounds: 0 }); toast(tf('Sheet.Fate.R.Dead', { v })) }
-        else if (v === 6) {   // de nouveau hors de combat : Inconscient retiré, Vulnérable posé
+        else if (v === 6) {
           if (f.unc) await setFlag('inconscient', false)
           const vul = !flag('vulnerable'); await setFlag('vulnerable', true); await setFate({ state: 'out', rounds: 0, vul }); toast(tf('Sheet.Fate.R.Out', { v }))
         } else toast(tf('Sheet.Fate.R.Nothing', { v }))
       }
     } catch (e) { fail(e) } finally { ui.fateBusy = false }
   })
-  // ---- baisse de niveau : le formulaire ne peut pas demander confirmation ; la fiche le fait à l'ouverture suivante (`data.levelRef` = dernier niveau confirmé).
-  // Deux issues seulement : confirmer la baisse (les choix et les imports automatiques des niveaux supérieurs sont supprimés) ou rétablir le niveau précédent.
   const STEP_LEVEL = /^(ancestry|transformation|novicePath|expertPath|masterPath|secondPath|open)\/(\d+)\//
   const stepsAbove = (to) => (hero.get('data.levelSteps') || []).filter((e) => { const m = STEP_LEVEL.exec(String(e.key)); return m && Number(m[2]) > to })
   async function undoAbove(to) {
     for (const k of stepsAbove(to).map((e) => e.key).reverse()) await undoStep({ key: k })
-    // talents choisis aux niveaux supérieurs
     for (const o of ORIGINS) for (const e of o.entries) {
       if (!(e.level > to) || !e.c) continue
       const arr = hero.get(`data.${e.root}.${e.c}`) || []
       for (let i = 0; i < arr.length; i++) if (arr[i] && arr[i].chosen) await hero.set(`data.${e.root}.${e.c}[${i}].chosen`, false)
     }
-    // voies dont le niveau d'accès n'est plus atteint
     for (const r of PATH_REQ) if (to < r.min) for (const root of [r.root, r.alt].filter(Boolean)) if (hero.get('data.' + root)) await hero.remove('data.' + root)
-    if (to === 0) { try { await hero.remove('data.created') } catch (e) { /* déjà absent */ } }
+    if (to === 0) { try { await hero.remove('data.created') } catch (e) {} }
   }
   async function checkLevel(d) {
     if (ui.downBusy || !online()) return
@@ -1545,7 +1437,7 @@
     if ($('overlay').querySelector('.dlg')) return
     ui.downBusy = true
     try {
-      if (ref == null || lvl > Number(ref)) { await hero.set('data.levelRef', lvl); return }   // premier passage, ou niveau relevé : on mémorise
+      if (ref == null || lvl > Number(ref)) { await hero.set('data.levelRef', lvl); return }
       const from = Number(ref), lines = stepsAbove(lvl).map((e) => e.info || e.key)
       const body = `<p class="sub">${esc(tf('Sheet.Down.Ask', { from, to: lvl }))}</p>` + (lines.length ? `<div class="lbl">${esc(t('Sheet.Down.List'))}</div><ul class="downlist">${lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
       let r
@@ -1561,7 +1453,6 @@
     if (anc.name) {
       if (anc.startMode === 'variant' || anc.startMode === 'random' || anc.startMode === 'variable')
         add('creation/attrroll', 'attrRoll', anc.startMode === 'variant' ? t('Sheet.Create.AttrVariant') : t('Sheet.Create.AttrRoll'), stepDone('creation/attrroll'), true)
-      // ascendance « valeurs fixes OU jets » (variant) : « Attributs +1 » ne s'applique, et n'apparaît, que si le joueur a choisi les valeurs fixes (et non les jets)
       let fixedChosen = true
       if (anc.startMode === 'variant') { const e = (hero.get('data.levelSteps') || []).find((x) => x.key === 'creation/attrroll'); let u = {}; try { u = JSON.parse((e && e.undo) || '{}') } catch (x) { u = {} } fixedChosen = !!e && u.t === 'none' }
       const f = { levelAttrChoice: fixedChosen ? anc.creationAttrChoice : 0, levelLang: anc.creationLang, levelProf: anc.creationProf, levelLangProfOne: anc.creationLangProfOne }
@@ -1572,25 +1463,19 @@
         const o = anc[k]; if (o && o.mode === 'variable' && o.dice) add('creation/' + k, 'startRoll', tf('Sheet.Create.StartRoll', { s: t(lk), dice: o.dice }), stepDone('creation/' + k), true, { stat: k, dice: o.dice })
       }
     }
-    // « Autres options » : ouvertes à tous, dans l'ordre du livre de règles (ch. 1) : ajuster un attribut, deux options de départ (profession / langue), équipement, élément intéressant, puis âge, religion, complication et transformation (extensions optionnelles)
     add('creation/adjust', 'adjust', t('Sheet.Create.Adjust'), stepDone('creation/adjust'), false)
-    // livre de règles : « vous commencez avec deux professions » ; une profession peut être échangée contre une autre langue ou la capacité de lire une langue connue
     for (let i = 1; i <= 2; i++) add('creation/startprof' + i, 'startProf', tf('Sheet.Create.StartProf', { i, n: 2 }), stepDone('creation/startprof' + i), false)
-    // livre de règles : « lancez 3d6 et consultez la table des Ressources » (équipement de départ)
     add('creation/resources', 'resources', t('Sheet.Create.Resources'), stepDone('creation/resources'), false)
-    // livre de règles : « lancez 1d6 pour savoir quelle table des Éléments intéressants utiliser, puis 1d20 et consultez la table appropriée »
     add('creation/interesting', 'interesting', t('Sheet.Create.Interesting'), stepDone('creation/interesting'), false)
-    add('creation/age', 'identity', t('Sheet.Create.Age'), stepDone('creation/age') || !!hero.get('data.age'), false, { fld: 'age' })   // Âge et religion : deux choix distincts
+    add('creation/age', 'identity', t('Sheet.Create.Age'), stepDone('creation/age') || !!hero.get('data.age'), false, { fld: 'age' })
     add('creation/religion', 'identity', t('Sheet.Create.Religion'), stepDone('creation/religion') || !!hero.get('data.religion'), false, { fld: 'religion' })
     add('creation/complication', 'pickCompl', t('Sheet.Create.Compl'), !!(d.complication && d.complication.name) || stepDone('creation/complication'), false, d.complication && d.complication.name ? { info: tf('Sheet.Create.ComplDone', { n: d.complication.name }), undoFn: async () => { await hero.remove('data.complication') } } : {})
     add('creation/transformation', 'pickTransf', t('Sheet.Create.Transf'), !!(d.transformation && d.transformation.name) || stepDone('creation/transformation'), false, d.transformation && d.transformation.name ? { info: tf('Sheet.Create.TransfDone', { n: d.transformation.name }), undoFn: async () => { await hero.remove('data.transformation'); await clearTransfStart() } } : {})
-    // jets de Folie / Corruption « variable » de la transformation : étapes visibles (résultat dans data.<stat>.transfStart, ajouté à la valeur de départ)
     if (d.transformation && d.transformation.name) for (const [k, lk] of [['insanity', 'Characteristics.Insanity'], ['corruption', 'Characteristics.Corruption']]) {
       const o = d.transformation[k]; if (!o || o.mode !== 'variable' || !o.dice) continue
       const v = hero.get(`data.${k}.transfStart`), done = v != null
       add('creation/transf-' + k, 'transfRoll', tf('Sheet.Create.TransfRoll', { s: t(lk), dice: o.dice }), done, true, Object.assign({ stat: k, dice: o.dice, lk }, done ? { info: tf('Sheet.Create.TransfRollDone', { s: t(lk), v }), undoFn: async () => { await hero.remove(`data.${k}.transfStart`) } } : {}))
     }
-    // choix ouverts à tous (par opposition à ceux qui viennent de l'ascendance, des voies ou de la transformation)
     const OPEN = ['creation/transformation', 'creation/startprof1', 'creation/startprof2', 'creation/resources', 'creation/interesting', 'creation/age', 'creation/religion', 'creation/adjust', 'creation/complication']
     for (const s of S) if (OPEN.includes(s.key)) s.scope = 'all'
     return S
@@ -1629,7 +1514,7 @@
     const out = []
     const a = f.attrs || {}
     for (const [k, , , name] of ATTR4) if (a[k]) out.push(`${t('Attributes.' + k)} ${sgn(a[k])}`)
-    if (a.custom && !Number(f.levelAttrChoice || 0)) out.push(a.custom)   // « Augmentez N attributs de 1 » = choix du joueur (étape « Attributs +1 »), pas un gain automatique
+    if (a.custom && !Number(f.levelAttrChoice || 0)) out.push(a.custom)
     const g = f.gains || {}
     for (const [k, [lk]] of Object.entries(GAIN_LABELS)) if (g[k]) out.push(`${t(lk)} ${sgn(g[k])}`)
     if (g.defenseFixed) out.push(`${t('Characteristics.Defense')} ${g.defenseFixed}`)
@@ -1641,8 +1526,6 @@
   const resultRow = (st) => `<div class="res"><span>${esc(resultInfo(st))}</span><button type="button" class="undo" data-undo="${esc(st.key)}" title="${esc(t('Sheet.Step.Undo'))}" aria-label="${esc(t('Sheet.Step.Undo'))}"${off()}>✕</button></div>`
   const stepList = (S) => S.filter((x) => !x.done).map(stepRow).join('')
   const stepResults = (S) => S.filter((x) => x.done).map(resultRow).join('')
-  // choix ouverts à tous, à la montée de niveau (livre de règles, « Équipements à plus haut niveau ») : +2d6 ca à la bourse pour chaque niveau supplémentaire,
-  // (dès le niveau 1 : « pour chaque niveau supplémentaire », niveau 0 = personnage de départ), et un élément intéressant de plus à chaque choix de voie (niveaux 1, 3 et 7)
   function openSteps(d, lvl) {
     const S = [], c = t('Character.CA')
     const add = (key, type, label) => { const st = { key, type, label, done: stepDone(key), required: false, scope: 'all' }; S.push(st); drawerSteps.set(key, st) }
@@ -1659,26 +1542,24 @@
       const steps = makeSteps(f, base, 'levelBonus'), ci = choiceInfo(f, v, base)
       const alt = ci.instead ? steps.filter((s) => isAlt(s, base)) : [], main = ci.instead ? steps.filter((s) => !isAlt(s, base)) : steps
       const seenKey = g.o.root + '/' + n
-      if (!(n === lvl || main.some((x) => !x.done) || ci.pending)) return ''   // niveau visé, ou niveau ancien avec des choix encore à faire
+      if (!(n === lvl || main.some((x) => !x.done) || ci.pending)) return ''
       const got = gainsHTML(f) + v.talents.filter((a) => !a.chosen).map((a) => `<div class="got">${esc(a.x.name)}</div>`).join('')
       let todo = stepList(main)
       if (v.choices.length) {
         todo += `<div class="lbl" style="margin:6px 0 2px">${esc(tf('Sheet.Step.Pick', { n: ci.pick }))}</div>` +
           v.choices.map((a) => `<label class="chc"><input type="checkbox" data-r="${a.row}"${a.x.chosen ? ' checked' : ''}${off() || (!a.x.chosen && (ci.chosen >= ci.pick || ci.insteadDone) ? ' disabled' : '')}><span class="ctext"><b>${esc(a.x.name)}</b><small>${mdLite(a.x.text)}</small></span></label>`).join('')
         if (ci.instead && !ci.insteadDone && ci.chosen < ci.pick) {
-          // alternatives au talent : « Ou découvrir une tradition », « Ou apprendre un sort », « Ou une tradition ou un sort »
           const LBL = { tradition: 'Sheet.Step.AltTradition', spell: 'Sheet.Step.AltSpell', tradspell: 'Sheet.Step.AltTradSpell' }
           if (alt.length) alt.filter((s) => !s.done).forEach((s) => { todo += stepRow(Object.assign({}, s, { label: t(LBL[String(s.key).slice(base.length + 1)] || 'Sheet.Step.SpellInstead') })) })
-          else { const st = { key: base + '/spellInstead', type: 'spell', label: t('Sheet.Step.SpellInstead'), field: '', done: false }; drawerSteps.set(st.key, st); todo += stepRow(st) }  // anciennes données : seul « Sort OU talent » est réglé
+          else { const st = { key: base + '/spellInstead', type: 'spell', label: t('Sheet.Step.SpellInstead'), field: '', done: false }; drawerSteps.set(st.key, st); todo += stepRow(st) }
         } else if (ci.instead && !alt.length && ci.insteadDone) { const st = { key: base + '/spellInstead', type: 'spell', label: t('Sheet.Step.SpellInstead'), field: '', done: true }; drawerSteps.set(st.key, st); steps.push(st) }
       }
       const book = [f.levelLangProf, f.levelOptions, f.options].filter(Boolean).map((x) => `<p class="sub book">${mdLite(x)}</p>`).join('')
       const results2 = stepResults(steps)
       if (!got && !todo && !book && !results2) return ''
-      return box(`${g.root.name} · ${t('Character.Level')} ${n}`, `${todo ? `<div class="lbl">${esc(t('Sheet.Step.ToChoose'))}</div>${todo}` : ''}${book}${results2 ? `<div class="resbox">${results2}</div>` : ''}${got ? `<div class="lbl" style="margin-top:8px">${esc(t('Sheet.Step.AutoSummary'))}</div>${got}` : ''}`, 'tight')   // phrases du livre (langues et professions…) : avec les choix à faire, avant les choix déjà faits
+      return box(`${g.root.name} · ${t('Character.Level')} ${n}`, `${todo ? `<div class="lbl">${esc(t('Sheet.Step.ToChoose'))}</div>${todo}` : ''}${book}${results2 ? `<div class="resbox">${results2}</div>` : ''}${got ? `<div class="lbl" style="margin-top:8px">${esc(t('Sheet.Step.AutoSummary'))}</div>${got}` : ''}`, 'tight')
     }).join('')).join('')
-    const paths = pathSteps(d, lvl).filter((x) => !x.done || x.req.min === lvl)   // voies : seulement celle du niveau visé, ou celles qu'il reste à choisir
-    // choix ouverts à tous : à faire (tous niveaux atteints) ; faits : seulement pour le niveau actuel ou ceux déjà affichés dans cette fenêtre
+    const paths = pathSteps(d, lvl).filter((x) => !x.done || x.req.min === lvl)
     const openAll = openSteps(d, lvl), openShown = openAll.filter((x) => !x.done || Number(x.key.split('/')[1]) === lvl)
     const openHTML = openShown.length ? box(t('Sheet.Open.Title'), `` + stepList(openShown) + (openShown.some((x) => x.done) ? `<div class="resbox">${stepResults(openShown)}</div>` : ''), 'tight') : ''
     return `<h3 class="dtitle">${esc(t('Character.Level'))} ${lvl}${lvl < 10 ? `<small>→ ${lvl + 1}</small>` : ''}</h3>
@@ -1697,7 +1578,7 @@
     if ((a.startLanguages || []).length) out.push(tf('Sheet.Create.AutoLangs', { l: a.startLanguages.map((x) => slName(x)).join(', ') }))
     if ((a.startProfessions || []).length) out.push(tf('Sheet.Create.AutoProfs', { p: a.startProfessions.map((x) => x.name).join(', ') }))
     if ((a.talent || []).length) out.push(tf('Sheet.Create.AutoTraits', { t: a.talent.map((x) => x.name).join(', ') }))
-    return out.length ? `<div class="lbl" style="margin-top:8px">${esc(t('Sheet.Step.AutoSummary'))}</div>${out.map((x) => `<div class="got">${esc(x)}</div>`).join('')}` : ''   // même présentation que la montée de niveau, dans le cadre « Ascendance »
+    return out.length ? `<div class="lbl" style="margin-top:8px">${esc(t('Sheet.Step.AutoSummary'))}</div>${out.map((x) => `<div class="got">${esc(x)}</div>`).join('')}` : ''
   }
   function creationHTML(d) {
     const S = creationSteps(d), anc = d.ancestry || {}
@@ -1790,9 +1671,8 @@
       await hero.set('data.' + fl, v)
       await mark(st.key, tf(fl === 'age' ? 'Sheet.Create.AgeDone' : 'Sheet.Create.ReligionDone', { v: v || '—' }), { t: 'identity', fld: fl })
     } else if (st.type === 'resources') {
-      // la table du livre n'est pas dans le système : on propose de l'ouvrir seulement si une table nommée « Ressources » existe dans la bibliothèque
       let tbl = null
-      try { const q = await EP.query({ entity: 'Table', search: t('Sheet.Create.ResourcesTable'), limit: 10 }); tbl = (q.entries || []).find((e) => String(e.name).trim().toLowerCase() === t('Sheet.Create.ResourcesTable').toLowerCase()) || null } catch (e) { /* bibliothèque indisponible */ }
+      try { const q = await EP.query({ entity: 'Table', search: t('Sheet.Create.ResourcesTable'), limit: 10 }); tbl = (q.entries || []).find((e) => String(e.name).trim().toLowerCase() === t('Sheet.Create.ResourcesTable').toLowerCase()) || null } catch (e) {}
       let res = null
       const row = `<div class="rrow"><span class="rn">${esc(t('Sheet.Create.ResourcesLabel'))}</span><button type="button" class="btn" data-rl="res"${off()}>${esc(tf('Sheet.Create.Roll', { f: '3d6' }))}</button><span class="rv" id="rv-res"></span></div>`
       const open = tbl && tbl.reference ? `<div class="rrow"><button type="button" class="btn wide" data-tbl="1">${esc(t('Sheet.Create.ResourcesOpen'))}</button></div>` : ''
@@ -1845,7 +1725,6 @@
         const ok = ov.querySelector('button[data-b="1"]')
         const upd = () => { ok.hidden = !(vals.t != null && vals.e != null && !Number.isNaN(vals.t) && !Number.isNaN(vals.e)) }
         upd()
-        // jet dans la fenêtre ; saisie manuelle si le jet automatique n'est pas disponible
         const roll = (id, formula, label, then) => ov.querySelector(`[data-rl="${id}"]`).addEventListener('click', async (ev) => {
           ev.currentTarget.disabled = true
           const cell = ov.querySelector('#rv-' + id); let v = null
@@ -1856,8 +1735,7 @@
         })
         roll('t', '1d6', t('Sheet.Create.InterestTableRow'), async (n) => {
           const e = ov.querySelector('[data-rl="e"]'); if (e) e.disabled = !!off()
-          // si la bibliothèque contient la table correspondante (« … table N »), on propose de l'ouvrir
-          try { const q = await EP.query({ entity: 'Table', search: t('Sheet.Create.InterestTable'), limit: 30 }); tbl = (q.entries || []).find((x) => new RegExp('(?:table|tableau)\\s*' + n + '\\b', 'i').test(String(x.name))) || null } catch (e2) { /* bibliothèque indisponible */ }
+          try { const q = await EP.query({ entity: 'Table', search: t('Sheet.Create.InterestTable'), limit: 30 }); tbl = (q.entries || []).find((x) => new RegExp('(?:table|tableau)\\s*' + n + '\\b', 'i').test(String(x.name))) || null } catch (e2) {}
           if (tbl && tbl.reference) { const box = ov.querySelector('#int-open'); box.innerHTML = `<div class="rrow"><button type="button" class="btn wide" data-tbl="1">${esc(tf('Sheet.Create.InterestOpen', { n }))}</button></div>`; box.querySelector('button').addEventListener('click', () => epOpen(tbl.reference)) }
         })
         roll('e', '1d20', t('Sheet.Create.Interesting'))
@@ -1865,7 +1743,6 @@
       if (r.value !== 'ok' || vals.t == null || vals.e == null) return
       await mark(st.key, tf('Sheet.Create.InterestDone', { t: vals.t, e: vals.e }), { t: 'none' })
     } else if (st.type === 'langrights') {
-      // langues connues : celles du personnage et celles de l'ascendance (copie) ; le joueur coche Parlé / Lu / Écrit selon la règle du niveau
       const KS = ['spoken', 'read', 'written']
       const own = (hero.get('data.languages') || []).map((x, i) => ({ src: 'own', i, x }))
       const fix = (((last.view.data || {}).ancestry || {}).startLanguages || []).map((x, i) => ({ src: 'anc', i, x }))
@@ -1893,7 +1770,6 @@
         const l = await languageDialog(); if (!l) return
         await hero.insert('data.languages', l); await mark(st.key, tf('Sheet.Step.LangDone', { n: l.name }), { t: 'lang', name: l.name })
       } else if (r0.data.k === 'read') {
-        // langues connues que l'on ne sait pas encore lire : celles du personnage et celles de l'ascendance
         const own = (hero.get('data.languages') || []).map((x, i) => ({ src: 'own', i, name: slName(x), read: x.read, spoken: x.spoken }))
         const fix = (((last.view.data || {}).ancestry || {}).startLanguages || []).map((x, i) => ({ src: 'anc', i, name: slName(x), read: x.read, spoken: x.spoken }))
         const list = own.concat(fix).filter((x) => !x.read)
@@ -1949,7 +1825,7 @@
       await mark(st.key, tf('Sheet.Step.AdjustDone', { u: nm(r.data.up), d: nm(r.data.down) }), { t: 'adjust', up: r.data.up, down: r.data.down })
     } else if (st.type === 'pickTransf') {
       const picked = await pickEntries('Transformation', st.label, { single: true }); if (!picked[0]) return
-      await hero.embed('data.transformation', picked[0], TRANSF_KEYS)   // les jets Folie / Corruption variables deviennent des étapes de la modale
+      await hero.embed('data.transformation', picked[0], TRANSF_KEYS)
     } else if (st.type === 'transfRoll') {
       const v = await rollTotal(st.dice, t(st.lk), st.lk); if (v == null) return
       await hero.set(`data.${st.stat}.transfStart`, v)
@@ -1962,7 +1838,6 @@
       }
       const picked = await pickEntries('Path', st.label, { single: true, where: { 'data.pathType': type } }); if (!picked[0]) return
       if (st.req.alt && root === st.req.alt) {
-        // seconde voie d'expert : le niveau 3 de la voie donne le niveau 7, le niveau 6 donne le niveau 10 (règle du livre) ; la bibliothèque n'a que les niveaux 3, 6 et 9
         const MAP = [[3, 7], [6, 10]], suf = ['', 'Talent', 'Choice']
         await hero.embed('data.' + root, picked[0], ['pathType'].concat(MAP.flatMap(([from]) => suf.map((s) => 'level' + from + s))))
         const sp = hero.get('data.' + root) || {}
@@ -2000,7 +1875,6 @@
     }
   }
 
-  // fenêtre « Folie et corruption » : losanges jusqu'à la Volonté, démence, corruption, marque des ténèbres
   async function mindDialog() {
     let ins = Number(hero.get('view.data.insanityValue') ?? 0), cor = Number(hero.get('view.data.corruptionValue') ?? 0)
     const imax = hero.get('view.data.insanityMax') != null ? Number(hero.get('view.data.insanityMax')) : null
@@ -2028,7 +1902,6 @@
       if (String(r.data.mark || '') !== String(hero.get('data.darkMark') || '')) await hero.set('data.darkMark', String(r.data.mark || ''))
     } catch (e) { fail(e) }
   }
-  // pastilles : on retire des pastilles jusqu'à ce que tout (dont « +N » et « + Affliction ») tienne sur une seule ligne
   let badgeState = null
   const diamonds = (ins, imax, on) => Array.from({ length: imax }, (_, k) => `<button type="button" class="dia${k < ins ? ' on' : ''}" data-ins="${k}" aria-label="${esc(t('Characteristics.Insanity'))} ${k + 1}"${on ? '' : ' disabled'}></button>`).join('')
   const stepper = (k, lk, val, on, lab) => `<span class="meter">${lab(lk)}<button type="button" class="pm d sm" data-c="${k}" data-d="-1" aria-label="−1"${on ? '' : ' disabled'}>−</button><b class="big">${val}</b><button type="button" class="pm d sm" data-c="${k}" data-d="1" aria-label="+1"${on ? '' : ' disabled'}>+</button></span>`
@@ -2049,7 +1922,6 @@
       (pills.length > shown ? `<button type="button" class="aff more" data-b="aff-more" title="${esc(t('Sheet.AllPills'))}">+${pills.length - shown}</button>` : '') +
       `<button type="button" class="add" data-b="aff-add"${dis}>${esc(t('Sheet.AddAffliction'))}</button>`
   }
-  // une seule ligne si tout tient ; sinon les afflictions passent sur une deuxième ligne (et sont réduites à « +N » si besoin)
   function fitBadges() {
     if (!badgeState) return
     const el = $('badges'), n = badgeState.aff.length
@@ -2057,7 +1929,7 @@
     const set = (shown, two, tight) => { el.classList.toggle('tight', !!tight); el.innerHTML = badgesHTML(badgeState, shown, two, tight) }
     set(n, false, false)
     if (fits(0)) return
-    for (const tight of [false, true]) {          // la ligne Folie / Corruption / pastilles doit tenir seule sur une ligne
+    for (const tight of [false, true]) {
       set(n, true, tight)
       const brk = [...el.children].findIndex((k) => k.classList.contains('brk'))
       if (fits(0, brk)) break
@@ -2074,7 +1946,6 @@
   let rzTimer = null
   window.addEventListener('resize', () => { clearTimeout(rzTimer); rzTimer = setTimeout(fitBadges, 150) })
 
-  // ===== RENDU =====
   let keys = {}
   const diff = (name, value) => { const k = JSON.stringify(value); if (keys[name] === k) return false; keys[name] = k; return true }
 
@@ -2082,33 +1953,28 @@
     last = snap
     const v = snap.view, d = v.data || {}
     const connected = snap.status === 'connected'
-    // portrait : image du personnage, sinon initiale
     const img = $('portrait')
     if (v.image) { const src = hero.resolvePath(v.image); if (img.getAttribute('src') !== src) img.src = src; img.hidden = false; img.classList.add('zoom'); $('portrait-i').hidden = true }
     else { img.hidden = true; $('portrait-i').hidden = false; text($('portrait-i'), (String(v.name || '?').trim()[0] || '?').toUpperCase()) }
     const origins = [d.ancestry && d.ancestry.name, d.transformation && d.transformation.name, d.novicePath && d.novicePath.name, d.expertPath && d.expertPath.name, d.masterPath && d.masterPath.name, d.secondPath && d.secondPath.name && `${d.secondPath.name} (${t('Sheet.SecondPathNote')})`].filter(Boolean)
     text($('origins'), origins.join(' · '))
-    // niveau et bouton de montée de niveau
     text($('level-n'), d.level ?? 0)
     text($('lbl-level'), t('Character.Level'))
     const pend = pendingChoices(d)
     const lvHtml = (creating(d) ? '✎ ' + t('Sheet.Create.Button') : '▲ ' + t('Sheet.Step.Button')) + (pend ? `<em>${tf('Sheet.Step.Count', { n: pend })}</em>` : '')
     if ($('level-btn').dataset.k !== lvHtml) { $('level-btn').dataset.k = lvHtml; $('level-btn').innerHTML = lvHtml }
-    $('level-btn').hidden = Number(d.level ?? 0) >= 10 && !pend && !creating(d)   // niveau 10 = maximum : plus de montée de niveau (sauf choix restant)
+    $('level-btn').hidden = Number(d.level ?? 0) >= 10 && !pend && !creating(d)
     $('level-btn').classList.toggle('hot', pend > 0)
-    // jets
     ATTR.forEach(([k, valKey, modKey]) => {
       text(document.querySelector(`[data-v="${k}"]`), d[valKey] ?? '—')
       const b = document.querySelector(`[data-roll="${k}"]`)
       text(b, d[modKey] != null ? signed(d[modKey]) : '—'); b.disabled = d[valKey] == null || !connected
     })
-    // caractéristiques
     const cell = (lk, val) => `<span class="ch"><span class="cl">${esc(t(lk))}</span><b>${esc(val ?? '—')}</b></span>`
     const sizeV = d.gabaritChoice ? EP.label('BodySize', d.gabaritChoice) : d.size
     const defCell = `<span class="ch def"><span class="cl">${esc(t('Characteristics.Defense'))}</span><span class="shield"><b>${esc(d.defenseValue ?? '—')}</b></span></span>`
     const sl = [cell('Characteristics.Size', sizeV), cell('Characteristics.Speed', d.speedValue), defCell, cell('Characteristics.Power', d.powerValue), cell('Characteristics.HealingRateShort', d.healingValue)].join('<span class="sep">◆</span>')
     if ($('stats').dataset.k !== sl) { $('stats').dataset.k = sl; $('stats').innerHTML = sl }
-    // dégâts
     const cur = d.hp && d.hp.current, max = d.hp && d.hp.maximum
     const pct = max > 0 && cur != null ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0
     $('hp-open').firstElementChild.style.width = pct + '%'
@@ -2117,7 +1983,6 @@
     $('hp-down').hidden = d.healthState !== 'down'
     renderFate(d, connected)
     $('hp-minus').disabled = $('hp-plus').disabled = $('hp-open').disabled = !connected
-    // folie (losanges : toucher en coche ou décoche), corruption, afflictions
     const aff = affList()
     const ins = Number(d.insanityValue ?? 0), cor = Number(d.corruptionValue ?? 0), imax = d.insanityMax != null ? Number(d.insanityMax) : null
     const luck = !!hero.get('data.luck'), dem = String(hero.get('data.dementia') || '').trim(), mark = String(hero.get('data.darkMark') || '').trim()

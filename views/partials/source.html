@@ -1,6 +1,5 @@
 <span class="src-text">{% markdown -%}{{ sourceFormatted }}{% endmarkdown %}</span>
 <script>
-  /* E+ fournit « [Nom](/source/slug) pg. 10 » : le lien reste cliquable, on met l'abréviation de la langue à la place de « pg. » */
   (function () {
     var abbr = "{{ 'Common.PageAbbr'|l }}";
     document.querySelectorAll('.src-text:not([data-clean])').forEach(function (el) {

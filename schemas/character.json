@@ -1,48 +1,21 @@
-// Modèle du personnage : ce que le formulaire (forms/character.json) et, plus tard, la fiche interactive
-// (sheets/) ÉCRIVENT. Format : https://docs.encounter.plus/system-development/schemas/ (aperçu).
-//
-// ATTENTION (doc E+ 5.2) : les éditeurs d'entité valident aussi ce schéma avant d'enregistrer ; une valeur
-// hors limites ou d'un mauvais type est refusée, et un schéma qui ne charge pas BLOQUE toute sauvegarde
-// d'un Personnage. Pour revenir en arrière : supprimer ce fichier. Les clés non déclarées restent
-// enregistrées telles quelles (avertissement dans le journal) et lisibles par la fiche, mais la fiche ne
-// peut pas les écrire.
-//
-// Premier jet (2026-11-18) : seulement les clés dont le type est établi. Ne sont PAS déclarées (à ajouter
-// avec la fiche) : talents (`talent`, `levelNTalent`), gains et attributs de niveau, `pathType`,
-// `spellEffects`, `uses`, armes (portée, propriétés), munitions, tables, variantes d'ascendance.
-// Les valeurs calculées (Santé, Défense, Perception, Vitesse, Taille, Pouvoir, `hp.maximum`…) viennent de
-// views/transforms/character.json et ne sont jamais écrites.
-//
-// Énumérations à clés numériques (SpellRank) : déclarées par leur nom d'énumération. Un essai en `string`
-// (2026-11-19) a été refusé à l'enregistrement (« data.spells[0].spellRank: expected text ») : le formulaire
-// du sort enregistre un nombre. Les vues comparent déjà les deux formes (`== 0 or == '0'`).
 {
   "defs": {
-    // Un réglage de caractéristique : calculée par défaut, ajustée par bonus ou remplacée de force.
     "Adjust": {
       "base": "integer",
       "bonus": "integer",
       "override": "integer"
     },
-
-    // Un attribut (Force, Agilité, Intellect, Volonté) : valeur de base, bonus d'ascendance, valeur forcée.
     "AttributeAdjust": {
       "base": "integer",
       "ancestryBonus": "integer",
-      // +1 d'attribut gagnés au choix à la montée de niveau (fiche interactive, 2026-11-21)
       "levelBonus": { "type": "integer", "play": true },
       "override": "integer"
     },
-
-    // Folie ou corruption : valeur de départ et valeur actuelle.
     "StartCurrent": {
       "start": { "type": "integer", "min": 0 },
-      // jet de Folie / Corruption « variable » d'une transformation (fiche interactive, 2026-11-23), ajouté à la valeur de départ
       "transfStart": { "type": "integer", "min": 0 },
       "current": { "type": "integer", "min": 0, "play": true }
     },
-
-    // Un talent donné par une origine ou une voie : texte et utilisations (`usesSpent` = utilisations dépensées).
     "Talent": {
       "name": "string",
       "text": "text",
@@ -53,8 +26,6 @@
       "usesBonus": "integer",
       "usesSpent": { "type": "integer", "min": 0, "play": true }
     },
-
-    // Un choix proposé par un niveau (ascendance, transformation, voie) : coché quand il est retenu.
     "Choice": {
       "name": "string",
       "text": "text",
@@ -66,14 +37,10 @@
       "usesBonus": "integer",
       "usesSpent": { "type": "integer", "min": 0, "play": true }
     },
-
-    // Un sort appris d'office à un niveau : nom (et adresse du sort de la bibliothèque, facultative)
     "AutoSpell": {
       "name": "string",
       "reference": "string"
     },
-
-    // Gains d'attributs fixes d'un niveau (texte libre : `custom`)
     "LevelAttrs": {
       "STR": "integer",
       "AGI": "integer",
@@ -81,8 +48,6 @@
       "WIL": "integer",
       "custom": "string"
     },
-
-    // Gains de caractéristiques d'un niveau
     "LevelGains": {
       "perception": "integer",
       "defense": "integer",
@@ -95,15 +60,11 @@
       "size": "integer",
       "custom": "string"
     },
-
-    // Folie ou Corruption d'une ascendance ou d'une transformation : valeur fixe ou dés
     "StartRule": {
       "mode": "string",
       "value": "integer",
       "dice": "string"
     },
-
-    // Les talents, choix, gains et interrupteurs d'un niveau d'ascendance ou de transformation
     "LevelChoices": {
       "talent": ["Talent"],
       "choice": ["Choice"],
@@ -125,8 +86,6 @@
       "levelChoicePick": "integer",
       "levelSpellInstead": "boolean"
     },
-
-    // Données d'un niveau de voie (sous-objet `data` du niveau)
     "PathLevelData": {
       "attrs": "LevelAttrs",
       "gains": "LevelGains",
@@ -150,8 +109,6 @@
     "PathLevel": {
       "data": "PathLevelData"
     },
-
-    // Réglage d'un attribut par une transformation
     "TransfAttr": {
       "value": "integer",
       "removed": "boolean",
@@ -163,8 +120,6 @@
       "INT": "TransfAttr",
       "WIL": "TransfAttr"
     },
-
-    // Une langue du personnage : `reference` = adresse de la règle de type Langue choisie dans la bibliothèque
     "Language": {
       "name": "string",
       "reference": "string",
@@ -172,53 +127,37 @@
       "read": "boolean",
       "written": "boolean"
     },
-
     "Profession": {
       "name": "string",
       "detail": "string"
     },
-
-    // Entrée spéciale d'un sort (ex. « Jet d'attaque 20+ »).
     "SpellEffect": {
       "name": "string",
       "text": "text"
     },
-
-    // Un trait de complication : nom, texte, et choix éventuel (cases du formulaire de la complication)
     "ComplicationTrait": {
       "name": "string",
       "text": "text",
       "choiceOn": "boolean",
       "choice": "text"
     },
-
     "ExtraTalent": {
       "name": "string",
       "text": "text"
     },
-
-    // Une étape de montée de niveau ou de création déjà réalisée (clé : « origine / niveau / étape »)
     "LevelStep": {
       "key": "string",
-      // résultat affiché (texte) et recette d'annulation (JSON en texte) : l'étape peut être annulée depuis la fenêtre
       "info": "string",
       "undo": "text"
     },
-
-        // Un lien vers une règle de la bibliothèque (fiche interactive, 2026-11-21) : nom et adresse de la règle.
     "RuleLink": {
       "name": "string",
       "reference": "string"
     }
   },
-
   "data": {
-    // 0 à 10
     "level": { "type": "integer", "min": 0, "max": 10 },
-    // dernier niveau confirmé par la fiche : sert à repérer une baisse de niveau faite dans le formulaire (confirmation à l'ouverture suivante)
     "levelRef": { "type": "integer", "min": 0, "max": 10, "play": true },
-
-    // ORIGINES : copies de la fiche choisie ; seuls les choix par niveau sont déclarés (voir plus haut)
     "ancestry": {
       "ref": "Ancestry",
       "properties": {
@@ -272,7 +211,6 @@
         "transfLevel8": "LevelChoices"
       }
     },
-    // copie de la complication choisie ; `descr` (texte de la fiche) est copié par la fiche : il doit être déclaré (sinon « not declared in the schema »)
     "complication": {
       "ref": "Complication",
       "properties": {
@@ -281,8 +219,6 @@
         "tables": "text"
       }
     },
-
-    // VOIES : novice (niveaux 1, 2, 5, 8), expert (3, 6, 9), maître (7, 10), seconde voie (7, 10)
     "novicePath": {
       "ref": "Path",
       "properties": {
@@ -428,10 +364,7 @@
       }
     },
     "otherTalents": ["ExtraTalent"],
-
-    // ACTIONS du personnage : liens vers des règles de type Action (le jet éventuel vient de la règle : data.rollAttribute) — aucune action n'est écrite dans le système
     "actions": ["RuleLink"],
-    // AFFLICTIONS-LIEES (début) : un drapeau par règle de type Affliction (clé = slug de la règle). Généré par outils/generer-liens-afflictions.py.
     "conditions": {
       "properties": {
         "a-terre": "boolean",
@@ -448,35 +381,26 @@
         "immobilise": "boolean",
         "inconscient": "boolean",
         "malade": "boolean",
-        "maudit-test": "boolean",
-        "neutralise": "boolean",
         "ralenti": "boolean",
+        "saisi": "boolean",
         "stupefait": "boolean",
+        "surpris": "boolean",
         "vulnerable": "boolean"
       }
     },
-    // AFFLICTIONS-LIEES (fin)
-
-    // IDENTITÉ
     "history": "text",
     "religion": "string",
-    // âge (texte libre), histoire du personnage, chance (la possède-t-il ?), notes du sac (fiche interactive, 2026-11-21)
     "age": "string",
-    // démence (conséquence de la folie, texte libre) et marque des ténèbres (corruption)
     "dementia": "string",
     "darkMark": "text",
     "story": "text",
     "luck": { "type": "boolean", "play": true },
-    // tour choisi par le joueur : none | fast | slow (feuille, carte du MJ, suivi de combat ; 2026-11-24)
     "turn": { "type": "string", "play": true },
     "bagNotes": "text",
-    // montée de niveau et création : étapes déjà faites (une entrée par étape, présence = faite) ; `created` = création du personnage terminée
     "levelSteps": ["LevelStep"],
     "created": { "type": "boolean", "play": true },
     "languages": ["Language"],
     "professionList": ["Profession"],
-
-    // CARACTÉRISTIQUES : réglages saisis (les valeurs finales sont calculées)
     "attrAdjust": {
       "properties": {
         "STR": "AttributeAdjust",
@@ -491,7 +415,6 @@
     "healingAdjust": "Adjust",
     "powerAdjust": "Adjust",
     "speedAdjust": "Adjust",
-    // Gabarit : de base (BodySize), bonus en crans de gabarit (+1 = un cran plus grand), forcé (remplace tout le reste)
     "sizeAdjust": {
       "properties": {
         "base": "BodySize",
@@ -499,11 +422,6 @@
         "override": "BodySize"
       }
     },
-
-    // SANTÉ ET ÉTATS : `hp.current` est les DÉGÂTS subis (barre `marked` de config.json, depuis le
-    // 2026-11-18) : 0 au départ, blessé à la moitié de la Santé, neutralisé au maximum. Le maximum
-    // (`hp.maximum` = Santé) est calculé.
-    // JET DE DESTINÉE (fiche, 2026-11-22) : état du personnage neutralisé (out = hors de combat, dying = agonise, unconscious, dead), rounds sans effet, durée du sommeil en heures (hours) et afflictions posées par la fiche (vul = Vulnérable, unc = Inconscient : seules celles-là sont retirées par la fiche)
     "fate": {
       "properties": {
         "state": { "type": "string", "play": true },
@@ -520,10 +438,7 @@
     },
     "insanity": "StartCurrent",
     "corruption": "StartCurrent",
-    // avantages et désavantages sur les jets (aucun, 1 à 4) : lu par views/transforms/character.json
     "rollEdge": "RollEdge",
-
-    // MAGIE
     "traditions": ["SpellTradition"],
     "spells": {
       "type": [{
@@ -533,7 +448,6 @@
           "spellType": "SpellType",
           "spellRank": "SpellRank",
           "spellEffects": ["SpellEffect"],
-          // lancers : `usesMaximumOverride` remplace le maximum calculé (rang et Puissance) ; `usesSpent` = lancers dépensés
           "usesMaximumOverride": { "type": "integer", "min": 0 },
           "usesSpent": { "type": "integer", "min": 0, "play": true },
           "spellRequirement": "text",
@@ -551,8 +465,6 @@
         }
       }]
     },
-
-    // SAC : monnaie et objets (copies de la bibliothèque ou saisis à la main)
     "currency": {
       "properties": {
         "shards": { "type": "integer", "min": 0 },
@@ -577,7 +489,6 @@
           "armorRequirement": "string",
           "armorDefenseFixed": "integer",
           "armorDefenseAgility": "integer",
-          // effets de jeu d'une relique : liste { name, text }
           "relic": ["ExtraTalent"],
           "weaponType": "WeaponType",
           "weaponRequirement": "string",
@@ -588,7 +499,6 @@
           "weaponReach": "boolean",
           "reachValue": "integer",
           "weaponProperty": ["WeaponProperty"],
-          // munitions : `uses` = nombre d'utilisations, `usesSpent` = utilisations dépensées (cases cochées)
           "ammunitionRequirement": "boolean",
           "ammunitionType": "Ammunition",
           "uses": { "type": "integer", "min": 0 },

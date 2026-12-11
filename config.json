@@ -2,14 +2,11 @@
   "entities": {
     "Character": {
       "role": "friendly",
-      // s'ouvre comme la carte MJ (views/character.html), dont le bouton « Ouvrir la fiche » mène à sheets/default.
-      // Retour à la vue native (views/character.json) : supprimer ce bloc `view` et recharger le système.
       "view": {
         "renderer": "html",
         "template": "character",
         "sheet": "default"
       },
-      // AFFLICTIONS-LIEES (début) : liens du suivi de combat, un par règle de type Affliction ; généré par outils/generer-liens-afflictions.py (19 règle(s))
       "statusEffects": [
         { "attribute": "data.conditions.a-terre", "name": "À terre", "icon": "gi-falling" },
         { "attribute": "data.conditions.affaibli", "name": "Affaibli", "icon": "gi-broken-heart" },
@@ -25,13 +22,12 @@
         { "attribute": "data.conditions.immobilise", "name": "Immobilisé", "icon": "gi-spider-web" },
         { "attribute": "data.conditions.inconscient", "name": "Inconscient", "icon": "gi-coma" },
         { "attribute": "data.conditions.malade", "name": "Malade", "icon": "gi-biohazard" },
-        { "attribute": "data.conditions.maudit-test", "name": "Maudit (test)", "icon": "gi-skull-crack" },
-        { "attribute": "data.conditions.neutralise", "name": "Neutralisé", "icon": "gi-skull-crossed-bones" },
         { "attribute": "data.conditions.ralenti", "name": "Ralenti", "icon": "gi-snail" },
+        { "attribute": "data.conditions.saisi", "name": "Saisi", "icon": "gi-grab" },
         { "attribute": "data.conditions.stupefait", "name": "Stupéfait", "icon": "gi-stun-grenade" },
+        { "attribute": "data.conditions.surpris", "name": "Surpris", "icon": "gi-surprised" },
         { "attribute": "data.conditions.vulnerable", "name": "Vulnérable", "icon": "gi-broken-shield" }
       ],
-      // AFFLICTIONS-LIEES (fin)
       "combatant": {
         "bars": [
           {
@@ -76,12 +72,10 @@
       }
     },
     "Creature": {
-      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
       "visibility": "gm",
       "collection": {
         "detail": "{% if data.cr != nil %}{{'Creature.Difficulty'|l}} {{data.cr}}{% endif %}{% if data.creatureDescriptors %}{% if data.cr != nil %} • {% endif %}{{data.creatureDescriptors}}{% if data.fearText %} {{data.fearText}}{% endif %}{% endif %}{% if data.gabarit %}{% if data.cr != nil or data.creatureDescriptors %} • {% endif %}{{'Characteristics.Size'|l}} {{data.gabarit|map: 'BodySize'}}{% endif %}"
       },
-      // PV → dégâts (comme le Personnage) : barre « marked » = dégâts subis, neutralisé au maximum (= data.hp, la Santé) ; ligne du tracker : Défense au lieu de la Difficulté
       "combatant": {
         "bars": [
           {
@@ -111,12 +105,10 @@
       }
     },
     "NPC": {
-      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
       "visibility": "gm",
       "collection": {
         "detail": "{% if data.cr != nil %}{{'Creature.Difficulty'|l}} {{data.cr}}{% endif %}{% if data.creatureDescriptors %}{% if data.cr != nil %} • {% endif %}{{data.creatureDescriptors}}{% if data.fearText %} {{data.fearText}}{% endif %}{% endif %}{% if data.gabarit %}{% if data.cr != nil or data.creatureDescriptors %} • {% endif %}{{'Characteristics.Size'|l}} {{data.gabarit|map: 'BodySize'}}{% endif %}"
       },
-      // PV → dégâts (comme le Personnage) : barre « marked » = dégâts subis, neutralisé au maximum (= data.hp, la Santé) ; ligne du tracker : Défense au lieu de la Difficulté
       "combatant": {
         "bars": [
           {
@@ -176,7 +168,6 @@
       }
     },
     "Vehicle": {
-      // visibilité (E+ 5.3.0) : type caché aux joueurs et invités du client web par défaut ; le MJ peut montrer une fiche à la main (« Show to Players »)
       "visibility": "gm",
       "collection": {
         "detail": "{% if data.vehicleKind %}{{data.vehicleKind|map: 'VehicleKind'|l}}{% endif %}{% if data.vehicleKind and data.gabarit != nil %} • {% endif %}{% if data.gabarit != nil %}{{'Characteristics.Size'|l}} {{data.gabarit}}{% endif %}"

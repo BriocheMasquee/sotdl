@@ -11,8 +11,6 @@
   <body>
     {% block content %}{% endblock %}
     <script>
-      /* Les bonus seuls (« +2 », « −1 ») ne sont pas des jets de dés : l'application les lie à un jet « CUSTOM:ROLL ».
-         On retire le lien des formules sans dé et on garde le texte. Les vraies formules (1d6, 2d6+3) restent cliquables */
       (function () {
         function flatRolls() {
           var main = document.querySelector('main');
@@ -30,8 +28,6 @@
       })();
     </script>
     <script>
-      /* Dans les descriptions, le gras n'est rouge que s'il ouvre un paragraphe ou une puce (« **Ethnies variées :** … ») ;
-         ailleurs il reste de la couleur du texte. CSS ne sait pas tester « rien avant », d'où la classe posée ici */
       (function () {
         function markLeadBold() {
           Array.prototype.slice.call(document.querySelectorAll('.description p > strong, .description li > strong')).forEach(function (el) {
