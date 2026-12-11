@@ -916,5 +916,19 @@
   "Sheet.PickMore": "{n} sur {total} : précisez la recherche.",
   "Sheet.RestAsk": "{r} : soigner {n} dégât(s), récupérer les utilisations des talents{s} ?",
   "Sheet.RestHeals": "soigne {n}",
-  "Sheet.RestSpells": " et des sorts (méditation)"
+  "Sheet.RestSpells": " et des sorts (méditation)",
+  "Roll.Success": "Réussite",
+  "Roll.Failure": "Échec",
+  "Sheet.Corruption.Roll": "Jet de Corruption",
+  "Sheet.Corruption.Mark": "Jet de Corruption raté : le personnage gagne une marque des ténèbres. Tire-la sur la table des Marques des ténèbres (si le personnage l'a déjà, il gagne 2d6 Folie à la place).",
+  "Sheet.Corruption.Safe": "Jet de Corruption réussi : pas de marque des ténèbres.",
+  "Sheet.Corruption.OpenTable": "Ouvrir la table",
+  "Sheet.Corruption.Table": "Marques des ténèbres",
+  "Sheet.Corruption.TableAuto": "Marques des ténèbres des automates",
+  "Sheet.TableMissing": "Table « {n} » introuvable dans la bibliothèque.",
+  "Sheet.RuleName.Out": "Hors de combat",
+  "Sheet.RuleName.Dying": "Agoniser",
+  "Sheet.RuleName.Unconscious": "Inconscient",
+  "Sheet.RuleName.Dead": "Mort instantanée",
+  "Sheet.RuleName.Down": "Neutralisé"
 }

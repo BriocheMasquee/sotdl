@@ -402,7 +402,7 @@
                       "borderColor": "#980C14",
                       "cornerRadius": 12,
                       "bgColor": "#FFFFFFBF",
-                      "link": "{% if data.strength != nil %}/roll/d20{{data.strengthModifier|signed}}{{data.edgeFormula}}/{{'Attributes.STR'|l}}/check{% endif %}"
+                      "link": "{% if data.strength != nil %}/roll/d20{{data.strengthModifier|signed}}{{data.edgeFormula}}>=10/{{'Attributes.STR'|l}}/check{% endif %}"
                     }
                   ]
                 }
@@ -455,7 +455,7 @@
                       "borderColor": "#980C14",
                       "cornerRadius": 12,
                       "bgColor": "#FFFFFFBF",
-                      "link": "{% if data.agility != nil %}/roll/d20{{data.agilityModifier|signed}}{{data.edgeFormula}}/{{'Attributes.AGI'|l}}/check{% endif %}"
+                      "link": "{% if data.agility != nil %}/roll/d20{{data.agilityModifier|signed}}{{data.edgeFormula}}>=10/{{'Attributes.AGI'|l}}/check{% endif %}"
                     }
                   ]
                 }
@@ -508,7 +508,7 @@
                       "borderColor": "#980C14",
                       "cornerRadius": 12,
                       "bgColor": "#FFFFFFBF",
-                      "link": "{% if data.intellect != nil %}/roll/d20{{data.intellectModifier|signed}}{{data.edgeFormula}}/{{'Attributes.INT'|l}}/check{% endif %}"
+                      "link": "{% if data.intellect != nil %}/roll/d20{{data.intellectModifier|signed}}{{data.edgeFormula}}>=10/{{'Attributes.INT'|l}}/check{% endif %}"
                     }
                   ]
                 }
@@ -561,7 +561,7 @@
                       "borderColor": "#980C14",
                       "cornerRadius": 12,
                       "bgColor": "#FFFFFFBF",
-                      "link": "{% if data.will != nil %}/roll/d20{{data.willModifier|signed}}{{data.edgeFormula}}/{{'Attributes.WIL'|l}}/check{% endif %}"
+                      "link": "{% if data.will != nil %}/roll/d20{{data.willModifier|signed}}{{data.edgeFormula}}>=10/{{'Attributes.WIL'|l}}/check{% endif %}"
                     }
                   ]
                 }
@@ -614,7 +614,7 @@
                       "borderColor": "#980C14",
                       "cornerRadius": 12,
                       "bgColor": "#FFFFFFBF",
-                      "link": "{% if data.perceptionFinal != nil %}/roll/d20{{data.perceptionModifier|signed}}{{data.edgeFormula}}/{{'Characteristics.Perception'|l}}/check{% endif %}",
+                      "link": "{% if data.perceptionFinal != nil %}/roll/d20{{data.perceptionModifier|signed}}{{data.edgeFormula}}>=10/{{'Characteristics.Perception'|l}}/check{% endif %}",
                       "visibleIf": "{% if data.perceptionFinal != nil and data.perceptionModifier != nil %}true{% endif %}"
                     }
                   ]
@@ -1433,7 +1433,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionHelp'|l}}/check",
+                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionHelp'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -1461,7 +1461,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionSearch'|l}}/check",
+                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionSearch'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -1489,7 +1489,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.agilityModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionHide'|l}}/check",
+                              "link": "/roll/d20{{data.agilityModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionHide'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -1517,7 +1517,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionStabilize'|l}}/check",
+                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionStabilize'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -1545,7 +1545,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.willModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.TestConcentration'|l}}/check",
+                              "link": "/roll/d20{{data.willModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.TestConcentration'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -1573,7 +1573,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.TestSurprise'|l}}/check",
+                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.TestSurprise'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3574,7 +3574,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionHelp'|l}}/check",
+                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionHelp'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3602,7 +3602,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionSearch'|l}}/check",
+                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionSearch'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3630,7 +3630,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.agilityModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionHide'|l}}/check",
+                              "link": "/roll/d20{{data.agilityModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionHide'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3658,7 +3658,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.ActionStabilize'|l}}/check",
+                              "link": "/roll/d20{{data.intellectModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.ActionStabilize'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3686,7 +3686,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.willModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.TestConcentration'|l}}/check",
+                              "link": "/roll/d20{{data.willModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.TestConcentration'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,
@@ -3714,7 +3714,7 @@
                                 3,
                                 0
                               ],
-                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}/{{'Character.TestSurprise'|l}}/check",
+                              "link": "/roll/d20{{data.perceptionModifier|default: 0|signed}}{{data.edgeFormula}}>=10/{{'Character.TestSurprise'|l}}/check",
                               "borderWidth": 1,
                               "borderColor": "#980C14",
                               "cornerRadius": 12,

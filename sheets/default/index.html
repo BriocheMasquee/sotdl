@@ -171,6 +171,7 @@
     .lvs2 { width:30px; height:30px; border-radius:50%; border:2px solid var(--ink); font:700 15px/26px var(--f-title); text-align:center; flex:none; background:#fff9; margin-top:2px; } .tb { flex:1; min-width:0; }
     .th { display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .tn { font:20px var(--f-title); } .tu { margin-left:auto; } .tx { font:13.5px/1.45 var(--f-body); color:#2b241d; margin-top:2px; white-space:pre-wrap; }
     .toast { position:fixed; left:50%; bottom:76px; transform:translateX(-50%); z-index:40; background:#3a1215; color:#fff; padding:10px 16px; border:1px solid #ff9a8f; border-radius:6px; max-width:92vw; font:13px/1.35 var(--f-ui); box-shadow:0 6px 24px #000a; cursor:pointer; }
+    .toast .tact { display:block; margin-top:8px; background:#fff; color:#3a1215; border:0; border-radius:4px; padding:4px 10px; font:600 12px/1.4 var(--f-ui); cursor:pointer; }
     .res { display:flex; align-items:center; gap:8px; font:12px/1.5 var(--f-ui); color:#4d443a; padding:1px 0; } .res .undo { margin-left:auto; font-size:11px; color:#8a7f70; padding:0 6px; } .res .undo:hover:not(:disabled) { color:var(--blood); } .resbox { margin:8px 0 2px; padding-top:6px; border-top:1px dotted #17120f44; }
     .or { text-align:center; font:700 11px var(--f-ui); letter-spacing:.24em; color:#8a7f70; margin:12px 0 8px; } .btn.wide { display:block; width:100%; text-align:center; }
     .rrow { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dotted #17120f44; } .rrow .rn { flex:1; font:17px var(--f-title); } .rv { min-width:64px; text-align:right; font:22px var(--f-title); color:#8a7f70; } .rin { width:72px !important; text-align:center; margin:0 !important; padding:3px 6px !important; }
@@ -362,8 +363,9 @@
   catch (e) { $('loading').textContent = t('Sheet.ConnectFail') + ' ' + (e.message || e); return }
 
   const status = $('status')
-  const toast = (m) => {
+  const toast = (m, act) => {
     const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'alert'); el.textContent = m
+    if (act) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tact'; b.textContent = act.label; b.addEventListener('click', (ev) => { ev.stopPropagation(); el.remove(); act.run() }); el.appendChild(b) }
     document.body.appendChild(el); setTimeout(() => el.remove(), 9000); el.addEventListener('click', () => el.remove())
   }
   const fail = (e) => {
@@ -475,7 +477,7 @@
     if (spec.raw) { try { return await EP.roll(spec.raw, { label: spec.label, type: spec.type }) } catch (e) { fail(e); return null } }
     if ((spec.attr === 'STR' || spec.attr === 'AGI') && encumbered()) { edge -= 1; note(t('Sheet.EncBane')) }
     const attack = spec.kind === 'attack'
-    const formula = 'd20[' + (attack ? t('Sheet.Die.Attack') : (spec.die || t('Sheet.Die.Test'))) + ']' + (spec.mod ? signed(spec.mod) : '') + edgeTermOf(edge)
+    const formula = 'd20[' + (attack ? t('Sheet.Die.Attack') : (spec.die || t('Sheet.Die.Test'))) + ']' + (spec.mod ? signed(spec.mod) : '') + edgeTermOf(edge) + (!attack && spec.test ? ' >= 10' : '')
     const opts = { label: spec.label, type: attack ? 'attack' : 'check' }
     if (mode) opts.mode = mode
     let r = null
@@ -486,7 +488,7 @@
   const attrName = (a) => (a[0] === 'PER' ? t('Characteristics.Perception') : t('Attributes.' + a[0]))
   function specOf(id) {
     const [k, v] = id.split(':')
-    if (k === 'a') { const a = ATTR.find((x) => x[0] === v); return { attr: v, label: a[3], die: attrName(a), mod: Number(hero.get('view.data.' + a[2]) || 0), kind: 'check' } }
+    if (k === 'a') { const a = ATTR.find((x) => x[0] === v); return { attr: v, label: a[3], die: attrName(a), mod: Number(hero.get('view.data.' + a[2]) || 0), kind: 'check', test: true } }
     if (k === 'l') { const sp = linkSpecs[Number(v)]; return sp.raw ? sp : termsSpec(sp) }
     const w = weapons[Number(v)]; const m = /^data\.items\.(\d+)$/.exec(w.ammoPath || '')
     return { attr: w.weaponType === 'Ranged' ? 'AGI' : 'STR', label: w.name, mod: Number(w.attackBonus ?? 0), kind: 'attack', ammo: m && Number(w.ammoUses ?? 0) - Number(w.ammoSpent ?? 0) > 0 ? `data.items[${m[1]}].usesSpent` : null }
@@ -607,7 +609,8 @@
     const cb = ev.target.closest('button[data-c]')
     if (cb) {
       const k = cb.dataset.c, cur = Number(hero.get('view.data.' + (k === 'insanity' ? 'insanityValue' : 'corruptionValue')) ?? 0)
-      hero.set(`data.${k}.current`, Math.max(0, cur + Number(cb.dataset.d))).catch(fail)
+      const nv = Math.max(0, cur + Number(cb.dataset.d))
+      hero.set(`data.${k}.current`, nv).then(() => { if (k === 'corruption' && nv > cur) corruptionRoll(nv) }, fail)
       return
     }
     const b = ev.target.closest('button[data-b]'); if (!b) return
@@ -689,13 +692,13 @@
   function rollSpec(f, label, type) {
     const m = String(f).replace(/\[[^\]]*\]/g, '').match(/^d20((?:[+-](?:\d+|STR|AGI|INT|WIL|PER))*)$/i)
     if (!m) return { raw: dmgFormula(String(f)), label, type: type || 'damage' }
-    return { terms: (m[1].match(TERM) || []).map((x) => ({ sign: x[0] === '-' ? -1 : 1, v: x.slice(1).toUpperCase() })), label, kind: type === 'attack' ? 'attack' : 'check' }
+    return { terms: (m[1].match(TERM) || []).map((x) => ({ sign: x[0] === '-' ? -1 : 1, v: x.slice(1).toUpperCase() })), label, kind: type === 'attack' ? 'attack' : 'check', test: type === 'check' }
   }
   function termsSpec(sp) {
     let mod = 0, attr = null
     for (const x of sp.terms) { if (/^\d+$/.test(x.v)) mod += x.sign * Number(x.v); else { const a = ATTR.find((y) => y[0] === x.v); mod += x.sign * Number(hero.get('view.data.' + a[2]) || 0); attr = attr || x.v } }
     const a = attr && ATTR.find((y) => y[0] === attr)
-    return { attr, label: sp.label, die: a ? attrName(a) : t('Sheet.Die.Test'), mod, kind: sp.kind }
+    return { attr, label: sp.label, die: a ? attrName(a) : t('Sheet.Die.Test'), mod, kind: sp.kind, test: sp.test }
   }
   const DICE = /(^|[\s(])(\d*d\d+(?:[+-]\d+)?)(?![\w\]\d])/gi
   const mdFull = (md, label) => esc(md).split(/\n{2,}/).map((p) => '<p>' + p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\(&lt;([^)]*?)&gt;\)|\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t1, u1, t2, u2) => `<a href="${u1 || u2}">${t1 || t2}</a>`)
@@ -1347,15 +1350,15 @@
     return out
   }
   const FATE_LBL = { out: 'Sheet.Fate.Out', dying: 'Sheet.Fate.Dying', unconscious: 'Sheet.Fate.Unconscious', dead: 'Sheet.Fate.Dead' }
-  const STATE_SLUG = { out: 'hors-de-combat', dying: 'agoniser', unconscious: 'inconscient', dead: 'mort-instantanee' }
-  let stateRefs = null
-  async function openStateRule(slug, label) {
-    if (!stateRefs) { stateRefs = {}; for (const ty of ['State', 'Affliction']) { try { for (const e of ((await EP.query({ entity: 'Rule', where: { type: ty }, limit: 300 })).entries || [])) stateRefs[slugOf(e.reference)] = e.reference } catch (err) {} } }
-    if (stateRefs[slug]) epOpen(stateRefs[slug]); else { stateRefs = null; note(tf('Sheet.RuleMissing', { n: label })) }
+  const STATE_RULE = { out: 'Sheet.RuleName.Out', dying: 'Sheet.RuleName.Dying', unconscious: 'Sheet.RuleName.Unconscious', dead: 'Sheet.RuleName.Dead', down: 'Sheet.RuleName.Down' }
+  async function openStateRule(key) {
+    const n = t(STATE_RULE[key])
+    try { const r = await EP.query({ entity: 'Rule', search: n, limit: 20 }); const e = (r.entries || []).find((x) => String(x.name).trim().toLowerCase() === n.toLowerCase()); if (e) { epOpen(e.reference); return } } catch (err) {}
+    toast(tf('Sheet.RuleMissing', { n }))
   }
   document.addEventListener('click', (ev) => {
-    const s = ev.target.closest('#fate [data-rule]'); if (s) { ev.preventDefault(); openStateRule(s.dataset.rule, s.textContent); return }
-    const d = ev.target.closest('#hp-down'); if (d) { ev.preventDefault(); ev.stopPropagation(); openStateRule('neutralise', d.textContent) }
+    const s = ev.target.closest('#fate [data-rule]'); if (s) { ev.preventDefault(); openStateRule(s.dataset.rule); return }
+    const d = ev.target.closest('#hp-down'); if (d) { ev.preventDefault(); ev.stopPropagation(); openStateRule('down') }
   }, true)
   const flag = (k) => hero.get('data.conditions.' + k) === true
   const setFlag = (k, v) => hero.set('data.conditions.' + k, v)
@@ -1388,7 +1391,7 @@
     const btn = state === 'dead' ? '' : state === 'unconscious' ? (f.hours ? '' : `<button type="button" class="lvbtn hot" data-fate="sleep"${connected ? '' : ' disabled'}>${esc(t('Sheet.Fate.SleepRoll'))}</button>`) : `<button type="button" class="lvbtn hot" data-fate="roll"${connected ? '' : ' disabled'}>${esc(t('Sheet.Fate.Roll'))}</button>`
     const extra = state === 'out' ? ` · ${esc(tf('Sheet.Fate.Round', { n: Number(f.rounds || 0) }))}` : state === 'unconscious' && f.hours ? ` · ${esc(tf('Sheet.Fate.Hours', { h: f.hours }))}` : ''
     const hint = state === 'unconscious' ? `<small class="fh">${esc(t('Sheet.Fate.WakeHint'))}</small>` : ''
-    el.innerHTML = `<span class="fs"><a class="stl" data-rule="${STATE_SLUG[state]}">${esc(t(FATE_LBL[state]))}</a>${extra}</span>${btn}${hint}`
+    el.innerHTML = `<span class="fs"><a class="stl" data-rule="${state}">${esc(t(FATE_LBL[state]))}</a>${extra}</span>${btn}${hint}`
   }
   $('fate').addEventListener('click', async (ev) => {
     const b = ev.target.closest('[data-fate]'); if (!b || b.disabled || ui.fateBusy) return
@@ -1875,6 +1878,22 @@
     }
   }
 
+  async function corruptionRoll(cor) {
+    if (cor <= 1) return
+    let r = null
+    try { r = await EP.roll(tagDice('1d20', 'Characteristics.Corruption') + ' >= ' + cor, { label: t('Sheet.Corruption.Roll'), type: 'check' }) } catch (e) { fail(e); return }
+    if (!r || r.result == null || Number.isNaN(Number(r.result))) return
+    if (Number(r.result) < cor) toast(t('Sheet.Corruption.Mark'), { label: t('Sheet.Corruption.OpenTable'), run: openMarkTable }); else toast(t('Sheet.Corruption.Safe'))
+  }
+  async function openMarkTable() {
+    const auto = /automat/i.test(String(hero.get('data.ancestry.name') || ''))
+    const names = (auto ? [t('Sheet.Corruption.TableAuto')] : []).concat(t('Sheet.Corruption.Table'))
+    for (const n of names) {
+      try { const r = await EP.query({ entity: 'Table', search: n, limit: 20 }); const e = (r.entries || []).find((x) => String(x.name).toLowerCase() === n.toLowerCase()); if (e) { epOpen(e.reference); return } } catch (err) {}
+    }
+    toast(tf('Sheet.TableMissing', { n: t('Sheet.Corruption.Table') }))
+  }
+
   async function mindDialog() {
     let ins = Number(hero.get('view.data.insanityValue') ?? 0), cor = Number(hero.get('view.data.corruptionValue') ?? 0)
     const imax = hero.get('view.data.insanityMax') != null ? Number(hero.get('view.data.insanityMax')) : null
@@ -1893,7 +1912,7 @@
         const d = ev.target.closest('button[data-ins]')
         if (d) { const k = Number(d.dataset.ins); ins = k < ins ? k : k + 1; hero.set('data.insanity.current', ins).catch(fail); draw(ov); return }
         const m = ev.target.closest('button[data-md]')
-        if (m) { cor = Math.max(0, cor + Number(m.dataset.md)); hero.set('data.corruption.current', cor).catch(fail); draw(ov) }
+        if (m) { const up = Number(m.dataset.md) > 0; cor = Math.max(0, cor + Number(m.dataset.md)); const nv = cor; hero.set('data.corruption.current', nv).then(() => { if (up) corruptionRoll(nv) }, fail); draw(ov) }
       })
     })
     if (r.value !== 'ok') return
