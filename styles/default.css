@@ -333,7 +333,6 @@ h2.section::after { content: '◆'; position: absolute; left: 50%; bottom: -5px;
   box-shadow: 0 3px 8px #0003, inset 0 0 0 2px #fff8;
 }
 .entity-tables tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--hx-parch-a) 70%, transparent); }
-.entity-image img { border: 1px solid color-mix(in srgb, var(--hx-ink) 45%, transparent); border-radius: 3px; box-shadow: 0 3px 10px #0004; }
 ::selection { background: color-mix(in srgb, var(--hx-blood) 28%, transparent); }
 :root { --hx-note: #3f6a8f; --hx-note-dark: #1f3c58; }
 .app-note, .description blockquote {
