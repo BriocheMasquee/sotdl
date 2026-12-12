@@ -16,7 +16,7 @@
       "outCombatDetail": "{{data.vehicleDescriptors}}"
     },
     {
-      "data.size": "{% if data.gabarit != nil %}{% if data.gabarit <= 1 %}M{% elif data.gabarit <= 3 %}L{% elif data.gabarit <= 5 %}H{% elif data.gabarit < 10 %}G{% else %}C{% endif %}{% endif %}"
+      "data.size": "{% if data.gabarit != nil %}{% if data.gabarit <= 1 %}M{% elif data.gabarit <= 4 %}L{% elif data.gabarit <= 7 %}H{% elif data.gabarit < 15 %}G{% else %}C{% endif %}{% endif %}"
     },
     {
       "data.vehicleAttacks": {

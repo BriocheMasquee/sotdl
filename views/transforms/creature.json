@@ -14,7 +14,7 @@
       "outCombatDetail": "{{data.creatureDescriptors}}{% if data.fearText %} {{data.fearText}}{% endif %} • {{'Characteristics.Perception'|l}} {% if data.perception != nil %}{{data.perception}}{% else %}—{% endif %}"
     },
     {
-      "data.size": "{% if data.gabarit == 'g1_12' or data.gabarit == 'g1_8' or data.gabarit == 'g1_4' %}T{% elif data.gabarit == 'g1_2' %}S{% elif data.gabarit == 'g1' %}M{% elif data.gabarit == 'g2' or data.gabarit == 'g3' %}L{% elif data.gabarit == 'g4' or data.gabarit == 'g5' %}H{% elif data.gabarit == 'g6' or data.gabarit == 'g8' %}G{% elif data.gabarit == 'g10' or data.gabarit == 'g12' or data.gabarit == 'g15' or data.gabarit == 'g20' %}C{% endif %}"
+      "data.size": "{% if data.gabarit == 'g1_12' or data.gabarit == 'g1_8' or data.gabarit == 'g1_4' %}T{% elif data.gabarit == 'g1_2' %}S{% elif data.gabarit == 'g1' %}M{% elif data.gabarit == 'g2' or data.gabarit == 'g3' or data.gabarit == 'g4' %}L{% elif data.gabarit == 'g5' or data.gabarit == 'g6' %}H{% elif data.gabarit == 'g8' or data.gabarit == 'g10' or data.gabarit == 'g12' %}G{% elif data.gabarit == 'g15' or data.gabarit == 'g20' %}C{% endif %}"
     },
     {
       "data.creatureAttacks": {
