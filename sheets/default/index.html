@@ -432,7 +432,7 @@
     }
     let timer = null
     const search = async (ov, q) => {
-      try { const lim = trads || opts.filter ? 200 : 60, keys = opts.keys || (trads ? ['data.spellTradition'] : undefined); let r = await EP.query({ entity, search: q || undefined, where: opts.where, sort: 'name', limit: lim, keys }); if (!(r.entries || []).length && opts.where) r = await EP.query({ entity, search: q || undefined, sort: 'name', limit: lim, keys }); entries = r.entries || []; draw(ov, r.total || entries.length) }
+      try { const lim = trads || opts.filter ? 200 : 60, keys = opts.keys || (trads ? ['data.spellTradition'] : undefined); let r = await EP.query({ entity, search: q || undefined, where: opts.where, sort: 'name', limit: lim, keys }); entries = r.entries || []; draw(ov, r.total || entries.length) }
       catch (e) { ov.querySelector('#plist').innerHTML = `<p class="empty">${esc(t('Sheet.LibUnavailable'))}</p>` }
     }
     const r = await dialog(title, '<input type="text" id="psearch" placeholder="' + esc(t('Sheet.Search')) + '" autocomplete="off">' + (trads ? `<label class="opt"><input type="checkbox" id="pknown" checked><span><b>${esc(t('Sheet.Step.Known'))}</b></span></label>` : '') + '<div class="picklist tall" id="plist"><p class="empty">' + esc(t('Sheet.Loading')) + '</p></div><p class="sub" id="pinfo"></p>',
