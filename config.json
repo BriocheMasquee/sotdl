@@ -168,7 +168,7 @@
       }
     },
     "Vehicle": {
-      "visibility": "gm",
+      "visibility": "players",
       "collection": {
         "detail": "{% if data.vehicleKind %}{{data.vehicleKind|map: 'VehicleKind'|l}}{% endif %}{% if data.vehicleKind and data.gabarit != nil %} • {% endif %}{% if data.gabarit != nil %}{{'Characteristics.Size'|l}} {{data.gabarit}}{% endif %}"
       },

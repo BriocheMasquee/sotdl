@@ -201,7 +201,7 @@ a[href^="/roll/"] {
   padding: 0.04em 0.5em; font-family: var(--font-ui); font-size: 0.78em; letter-spacing: 0.04em; text-decoration: none;
   color: var(--color-accent); background: var(--color-table-veil); border: 1px solid var(--color-frame); border-radius: 999px;
 }
-.entity-tables th a[href^="/roll/"] { padding: 0; font-family: inherit; font-size: inherit; font-weight: 700; letter-spacing: inherit; color: var(--color-on-accent); background: none; border: 0; border-radius: 0; text-decoration: none; }
+:is(.entity-tables, .description, .line) th a[href^="/roll/"] { padding: 0; font-family: inherit; font-size: inherit; font-weight: 700; letter-spacing: inherit; color: var(--color-on-accent); background: none; border: 0; border-radius: 0; text-decoration: none; }
 
 .description a:not([href^="/roll/"]):not([href^="/table-roll/"]):not(.entity-kind),
 .line a:not([href^="/roll/"]):not([href^="/table-roll/"]):not(.entity-kind),
@@ -240,12 +240,13 @@ a[href^="/roll/"] {
 .entity-tables p { margin-block: 0 0.5rem; text-align: justify; hyphens: manual; }
 .entity-tables blockquote { margin: 0 0 0.6rem; padding: 0; border: 0; text-align: center; font-size: 0.8rem; color: var(--color-app-note); }
 .entity-tables blockquote p { margin: 0; }
-.entity-tables table { width: 100%; margin-block: 0.25rem 0.75rem; border-collapse: collapse; background: transparent; }
-.entity-tables th { background: var(--color-table-head); color: var(--color-on-accent); text-align: left; padding: 0.2rem 0.5rem; font-weight: 700; }
-.entity-tables td { padding: 0.14rem 0.5rem; vertical-align: top; background: transparent; }
-.entity-tables tbody tr:nth-child(even) td { background: var(--color-table-veil); }
-.entity-tables th[align="center"], .entity-tables td[align="center"] { text-align: center; }
-.entity-tables th[align="right"], .entity-tables td[align="right"] { text-align: right; }
+.description table, .line table { font-family: var(--font-ui); font-size: 0.86rem; line-height: 1.4; text-align: left; hyphens: manual; }
+:is(.entity-tables, .description, .line) table { width: 100%; margin-block: 0.25rem 0.75rem; border-collapse: collapse; background: transparent; }
+:is(.entity-tables, .description, .line) th { background: var(--color-table-head); color: var(--color-on-accent); text-align: left; padding: 0.2rem 0.5rem; font-weight: 700; }
+:is(.entity-tables, .description, .line) td { padding: 0.14rem 0.5rem; vertical-align: top; background: transparent; }
+:is(.entity-tables, .description, .line) tbody tr:nth-child(even) td { background: var(--color-table-veil); }
+:is(.entity-tables, .description, .line) :is(th, td)[align="center"] { text-align: center; }
+:is(.entity-tables, .description, .line) :is(th, td)[align="right"] { text-align: right; }
 
 .app-note {
   margin-block: 0.35rem;
@@ -316,8 +317,8 @@ h2.section { border-block-end: 0; padding-block-end: 0.5rem; position: relative;
 h2.section::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--hx-ink) calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), var(--hx-ink) calc(50% + 14px)); }
 h2.section::after { content: '◆'; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font-size: 9px; line-height: 1; letter-spacing: 0; color: var(--hx-blood); font-family: var(--font-ui); font-variant-caps: normal; }
 .create > h2.section::before, .create > h2.section::after { display: none; }
-.entity-tables td { border-bottom: 1px dotted var(--hx-dot); }
-.entity-tables th { border-bottom: 2px solid var(--hx-blood); }
+:is(.entity-tables, .description, .line) td { border-bottom: 1px dotted var(--hx-dot); }
+:is(.entity-tables, .description, .line) th { border-bottom: 2px solid var(--hx-blood); }
 .description h3 { border-block-end: 0; position: relative; padding-block-end: 0.5rem; }
 .description h3::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--hx-ink) calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), var(--hx-ink) calc(50% + 14px)); }
 .description h3::after { content: '◆'; position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font-size: 9px; line-height: 1; letter-spacing: 0; color: var(--hx-blood); font-family: var(--font-ui); font-variant-caps: normal; }
@@ -332,7 +333,7 @@ h2.section::after { content: '◆'; position: absolute; left: 50%; bottom: -5px;
   background: linear-gradient(180deg, var(--hx-parch-a), var(--hx-parch-b)); border-color: color-mix(in srgb, var(--hx-blood) 65%, transparent);
   box-shadow: 0 3px 8px #0003, inset 0 0 0 2px #fff8;
 }
-.entity-tables tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--hx-parch-a) 70%, transparent); }
+:is(.entity-tables, .description, .line) tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--hx-parch-a) 70%, transparent); }
 ::selection { background: color-mix(in srgb, var(--hx-blood) 28%, transparent); }
 :root { --hx-note: #3f6a8f; --hx-note-dark: #1f3c58; }
 .app-note, .description blockquote {
