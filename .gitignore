@@ -28,7 +28,18 @@ Temporary Items
 
 # Encounter+ app-managed and private data
 /cache/
+/ancestries/
+/characters/
+/complications/
+/creatures/
+/items/
+/npcs/
+/paths/
 /rules/
+/spells/
+/tables/
+/transformations/
+/vehicles/
 /icons/heroes.png
 /icons/monsters.png
 /ancestries.json
